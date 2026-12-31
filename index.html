@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a140e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22%3E%3Crect width=%22192%22 height=%22192%22 rx=%2232%22 fill=%22%230d1a12%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%22172%22 height=%22172%22 rx=%2224%22 fill=%22none%22 stroke=%22%233fae5f%22 stroke-width=%226%22/%3E%3Crect x=%2244%22 y=%2242%22 width=%22104%22 height=%22114%22 rx=%2210%22 fill=%22%2314281b%22 stroke=%22%233fae5f%22 stroke-width=%226%22/%3E%3Crect x=%2270%22 y=%2230%22 width=%2252%22 height=%2222%22 rx=%226%22 fill=%22%233fae5f%22/%3E%3Crect x=%2264%22 y=%2272%22 width=%2264%22 height=%229%22 rx=%224.5%22 fill=%22%233fae5f%22/%3E%3Crect x=%2264%22 y=%2294%22 width=%2264%22 height=%229%22 rx=%224.5%22 fill=%22%233fae5f%22/%3E%3Crect x=%2264%22 y=%22116%22 width=%2240%22 height=%229%22 rx=%224.5%22 fill=%22%233fae5f%22/%3E%3Ccircle cx=%22122%22 cy=%22126%22 r=%2214%22 fill=%22%233fae5f%22/%3E%3Cpath d=%22M116 126l4.5 4.5 8-9%22 fill=%22none%22 stroke=%22%2306150b%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22%3E%3Crect width=%22192%22 height=%22192%22 rx=%2232%22 fill=%22%230d1a12%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%22172%22 height=%22172%22 rx=%2224%22 fill=%22none%22 stroke=%22%233fae5f%22 stroke-width=%226%22/%3E%3Crect x=%2244%22 y=%2242%22 width=%22104%22 height=%22114%22 rx=%2210%22 fill=%22%2314281b%22 stroke=%22%233fae5f%22 stroke-width=%226%22/%3E%3Crect x=%2270%22 y=%2230%22 width=%2252%22 height=%2222%22 rx=%226%22 fill=%22%233fae5f%22/%3E%3Crect x=%2264%22 y=%2272%22 width=%2264%22 height=%229%22 rx=%224.5%22 fill=%22%233fae5f%22/%3E%3Crect x=%2264%22 y=%2294%22 width=%2264%22 height=%229%22 rx=%224.5%22 fill=%22%233fae5f%22/%3E%3Crect x=%2264%22 y=%22116%22 width=%2240%22 height=%229%22 rx=%224.5%22 fill=%22%233fae5f%22/%3E%3Ccircle cx=%22122%22 cy=%22126%22 r=%2214%22 fill=%22%233fae5f%22/%3E%3Cpath d=%22M116 126l4.5 4.5 8-9%22 fill=%22none%22 stroke=%22%2306150b%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<title>Work Order Dashboard</title>
+<style>
+:root{
+  --bg:#0d1a12;--bg2:#0a140e;--card:#14281b;--card2:#0f2016;--line:#24402d;--hover:#1a3524;
+  --g:#3fae5f;--g-dark:#2f8c4a;--tx:#e6f0e8;--mu:#8fa897;
+  --am:#e0a030;--rd:#d65a4a;--bl:#4a90c8;--pu:#9c7ce0;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:var(--bg2);border-bottom:2px solid var(--g);position:sticky;top:0;z-index:20}
+h1{font-size:19px;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1 small{color:var(--mu);font-weight:400;font-size:12px}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mu);background:var(--card2)}
+.pill.ok{color:var(--g);border-color:var(--g)}
+.pill.warnp{color:var(--am);border-color:var(--am)}
+.pill.bad{color:var(--rd);border-color:var(--rd)}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+main{max-width:1360px;margin:auto;padding:16px 18px 40px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s;user-select:none}
+.stat:hover{border-color:var(--g);background:var(--hover)}
+.stat.active{border-color:var(--g);box-shadow:0 0 0 1px var(--g) inset}
+.stat b{display:block;font-size:25px;line-height:1.15}
+.stat span{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.stat.s-down b{color:var(--rd)}.stat.s-over b{color:var(--am)}.stat.s-open b{color:var(--bl)}.stat.s-prog b{color:var(--g)}.stat.s-wait b{color:var(--am)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+input,select,textarea,button{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
+button{cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--g);background:var(--hover)}
+button.p{background:var(--g);color:#06150b;font-weight:700;border:0}
+button.p:hover{background:#4ac06b}
+button.s{padding:5px 9px;font-size:12px}
+button.d{border-color:var(--rd);color:var(--rd)}
+button.d:hover{background:#2e1714}
+button.fb{background:#1d3a28;color:var(--g);border-color:var(--g)}
+button.on{background:var(--g);color:#06150b;font-weight:700;border-color:var(--g)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:middle}
+th{color:var(--mu);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;background:#102216;white-space:nowrap}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:var(--tx)}
+tbody tr:hover{background:rgba(63,174,95,.05)}
+tr.row-down{background:rgba(214,90,74,.07)}
+tr.row-over td:first-child{box-shadow:3px 0 0 var(--am) inset}
+.wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+.wrap table{border-radius:0}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;border:1px solid;white-space:nowrap}
+.Open{color:var(--bl)}.InProgress{color:var(--g)}.WaitingParts{color:var(--am)}.Completed{color:var(--mu)}
+.High,.Down{color:var(--rd)}.Overdue{color:var(--am);border-color:var(--am);background:#2a2410}
+.pm-ok{color:var(--g)}.pm-soon{color:var(--am)}.pm-due{color:var(--rd)}
+.OtherStatus{color:var(--pu)}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;color:var(--g)}
+.muted{color:var(--mu);font-size:12.5px}
+.banners{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.warn{background:#2a2410;border:1px solid var(--am);color:var(--am);padding:8px 12px;border-radius:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.errb{background:#2e1714;border:1px solid var(--rd);color:#f3a399;padding:8px 12px;border-radius:8px;font-size:13px}
+.infob{background:#122920;border:1px solid var(--g);color:var(--tx);padding:8px 12px;border-radius:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--line);overflow-x:auto;padding-bottom:0}
+.tabs button{border-radius:7px 7px 0 0;border-bottom:0;white-space:nowrap}
+.rf{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.rf label{display:block;font-size:11.5px;color:var(--mu);margin-bottom:3px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.panel h3{margin:0 0 10px;font-size:14px;color:var(--g);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mb{height:8px;background:var(--g);border-radius:4px;min-width:2px}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;transition:border-color .15s}
+.vcard:hover{border-color:var(--g)}
+.vcard h4{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 12px;margin:0 6px 6px 0;font-size:13px}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--g);border-radius:12px;width:min(980px,96vw);max-height:94vh;overflow-y:auto;padding:18px}
+dialog.sm{width:min(520px,94vw)}
+dialog::backdrop{background:#000b}
+.dlg-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.f{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.f.c3{grid-template-columns:repeat(3,1fr)}
+.f label{font-size:11.5px;color:var(--mu);display:block;margin-bottom:2px}
+.f .w{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%}
+.hit{max-height:150px;overflow:auto;border:1px solid var(--line);border-radius:7px;margin-top:4px;background:var(--card2)}
+.hit div{padding:6px 9px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--line)}
+.hit div:hover{background:#1d3a28}
+.hit code{margin-right:6px}
+.qa{background:var(--card2);border:1px solid var(--g);border-radius:10px;padding:10px}
+.qrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.f .qrow input,.f .qrow select{width:auto;flex:1;min-width:95px}
+.f .qrow #qd{flex:2.5;min-width:150px}
+.f .qrow #qq,.f .qrow #qc{flex:0 0 82px;min-width:70px}
+#ptab{background:var(--card2)}
+#ptab th,#ptab td{padding:4px 4px;font-size:12.5px}
+#ptab input,#ptab select{padding:5px;font-size:12.5px;width:100%}
+#ptab .x{width:auto;padding:3px 7px}
+.cost-bar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px}
+.cost-bar b{color:var(--g)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.thumb{position:relative;width:104px;background:var(--card2);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:11px;text-align:center}
+.thumb img{width:100%;height:74px;object-fit:cover;display:block;cursor:pointer}
+.thumb .pdf{height:74px;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer}
+.thumb .cap{padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mu)}
+.thumb button{position:absolute;top:2px;right:2px;padding:1px 5px;font-size:11px;border-radius:99px;background:#000b;color:#fff;border:1px solid var(--line)}
+.logbox{max-height:170px;overflow:auto;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px}
+.logitem{padding:4px 0;border-bottom:1px solid var(--line)}
+.logitem:last-child{border-bottom:0}
+.logitem .ts{color:var(--mu);font-size:11.5px;margin-right:6px}
+.logitem .who{color:var(--g);font-weight:600;margin-right:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:8px;border-top:1px solid var(--line)}
+.spacer{flex:1}
+.section-sub{font-weight:700;font-size:13px;color:var(--g);margin-top:4px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.row-btns{display:flex;gap:4px;white-space:nowrap}
+.badge-list{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lightbox{text-align:center}
+.lightbox img{max-width:100%;max-height:76vh;border-radius:8px}
+
+/* Print views */
+#print-wo{display:none}
+@media print{
+  body{background:#fff !important;color:#000 !important;font-size:12px}
+  header,.banners,.nav,.tabs,.rf,.warn,.errb,.infob,.bar,button,dialog,.no-print,#v-dash{display:none !important}
+  main{max-width:none;padding:0}
+  .panel,.stat,table,th,td,.wrap{background:#fff !important;color:#000 !important;border-color:#bbb !important;box-shadow:none !important}
+  .panel h3,code,.tag{color:#000 !important;border-color:#666 !important}
+  .mb{background:#333 !important}
+  body[data-print="wo"] #v-admin{display:none !important}
+  body[data-print="wo"] #print-wo{display:block !important}
+  body[data-print="report"] #v-admin{display:block !important}
+  body[data-print="report"] #t-rep{display:block !important}
+  body[data-print="report"] #t-parts,body[data-print="report"] #t-veh,body[data-print="report"] #t-set,body[data-print="report"] #t-dat{display:none !important}
+  body[data-print="parts"] #v-admin{display:block !important}
+  body[data-print="parts"] #t-parts{display:block !important}
+  body[data-print="parts"] #t-rep,body[data-print="parts"] #t-veh,body[data-print="parts"] #t-set,body[data-print="parts"] #t-dat{display:none !important}
+  .pw-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px}
+  .pw-head h2{margin:0;font-size:20px}
+  .pw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .pw-cell{border:1px solid #999;padding:6px 8px;border-radius:4px}
+  .pw-cell small{display:block;font-size:10px;text-transform:uppercase;color:#444}
+  .pw-box{border:1px solid #999;padding:8px;border-radius:4px;margin-bottom:10px}
+  .pw-box h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;border-bottom:1px solid #ccc;padding-bottom:3px}
+  .pw-sign{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+  .pw-line{border-top:1px solid #000;padding-top:4px;font-size:11px}
+}
+@media(max-width:720px){
+  .f.c3{grid-template-columns:1fr 1fr}
+  header{padding:10px 12px}
+  main{padding:12px}
+}
+@media(max-width:540px){
+  .f,.f.c3{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>
+    <span id="shop-title">🚛 Work Order Dashboard</span>
+    <small id="mode"></small>
+    <span id="net-pill" class="pill ok">Online</span>
+    <span id="role-pill" class="pill" hidden></span>
+  </h1>
+  <div class="nav">
+    <button id="nd" class="on">Dashboard</button>
+    <button id="na">⚙ Admin</button>
+    <span id="who" class="muted"></span>
+    <button id="auth" class="s">Sign in</button>
+  </div>
+</header>
+
+<main>
+  <div class="banners">
+    <div id="note" class="errb" hidden></div>
+    <div id="mode-note" class="infob" hidden></div>
+    <div id="backup-warn" class="warn" hidden></div>
+    <div id="pm-alert" class="warn" hidden></div>
+    <div id="nocodes" class="warn" hidden>
+      <span>No work plan codes loaded yet. Load <b>VSCOS_WORK_PLANS.xlsx</b> (.xlsx, .xls, or .csv):</span>
+      <input type="file" id="xf" accept=".xlsx,.xls,.csv">
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <section id="v-dash">
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <input id="q" placeholder="Search WO #, vehicle, code, tech, part #, notes…" style="flex:1;min-width:210px">
+      <select id="fs">
+        <option value="">All status</option>
+        <option>Open</option>
+        <option>In Progress</option>
+        <option>Waiting Parts</option>
+        <option>Completed</option>
+      </select>
+      <select id="fp">
+        <option value="">All priority</option>
+        <option>Routine</option>
+        <option>High</option>
+        <option>Down / Out of Service</option>
+      </select>
+      <select id="ft"><option value="">All techs</option></select>
+      <button class="p" id="new">+ New Work Order</button>
+    </div>
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="sort" data-sort="num">WO #</th>
+            <th class="sort" data-sort="date">Created</th>
+            <th class="sort" data-sort="dueDate">Due</th>
+            <th class="sort" data-sort="vehicle">Vehicle</th>
+            <th class="sort" data-sort="code">Plan Code</th>
+            <th>Description</th>
+            <th class="sort" data-sort="tech">Tech</th>
+            <th class="sort" data-sort="priority">Priority</th>
+            <th class="sort" data-sort="status">Status</th>
+            <th class="sort" data-sort="total">Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ADMIN VIEW -->
+  <section id="v-admin" hidden>
+    <div id="admin-sec-banner" class="warn" hidden></div>
+    <div class="tabs">
+      <button data-t="rep" class="on">📊 Reports</button>
+      <button data-t="parts">🔩 Parts Queue</button>
+      <button data-t="veh">🚚 Vehicles & PM</button>
+      <button data-t="set">⚙ Settings</button>
+      <button data-t="dat">💾 Data</button>
+    </div>
+
+    <!-- REPORTS TAB -->
+    <div id="t-rep">
+      <div class="rf">
+        <div><label>From</label><input type="date" id="rf"></div>
+        <div><label>To</label><input type="date" id="rt"></div>
+        <div><label>Vehicle</label><select id="rv"></select></div>
+        <div><label>System</label><select id="rs"></select></div>
+        <div><label>Tech</label><select id="rtech"></select></div>
+        <div>
+          <label>Status</label>
+          <select id="rst">
+            <option value="">All</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Waiting Parts</option>
+            <option>Completed</option>
+          </select>
+        </div>
+        <button id="rcsv">Export CSV</button>
+        <button id="rprint" class="p">Print Report</button>
+      </div>
+      <div class="stats" id="rsum"></div>
+      <div class="grid2" id="rout"></div>
+    </div>
+
+    <!-- PARTS QUEUE TAB -->
+    <div id="t-parts" hidden>
+      <div class="rf">
+        <div>
+          <label>Part Status</label>
+          <select id="pqs">
+            <option value="open">Needed + Ordered</option>
+            <option value="Needed">Needed only</option>
+            <option value="Ordered">Ordered only</option>
+            <option value="Received">Received</option>
+            <option value="">All</option>
+          </select>
+        </div>
+        <div><label>Vendor / Search</label><input id="pqq" placeholder="Part #, description, vendor, PO #, WO #…"></div>
+        <button id="pqcsv">Export Parts CSV</button>
+        <button id="pqprint" class="p">Print Parts List</button>
+      </div>
+      <div class="stats" id="pqsum"></div>
+      <div class="wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>WO #</th><th>Vehicle</th><th>Part #</th><th>Description</th>
+              <th>Qty</th><th>Unit $</th><th>Ext $</th><th>Vendor</th><th>PO #</th>
+              <th>Status</th><th>Ordered</th><th>Received</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="pqrows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VEHICLES & PM TAB -->
+    <div id="t-veh" hidden>
+      <div class="rf">
+        <div><label>Add vehicle / unit</label><input id="nv" placeholder="e.g. Ram 3500 #1"></div>
+        <div><label>Year / Make / Model</label><input id="nv-ymm" placeholder="Optional"></div>
+        <div><label>VIN / Serial #</label><input id="nv-vin" placeholder="Optional"></div>
+        <div><label>Bumper / Plate #</label><input id="nv-plate" placeholder="Optional"></div>
+        <button class="p" id="addv">+ Add Vehicle</button>
+      </div>
+      <div class="vcards" id="vlist"></div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div id="t-set" hidden>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Shop Settings</h3>
+          <div class="f">
+            <div class="w"><label>Shop / Fleet Name</label><input id="s-name" placeholder="Work Order Dashboard"></div>
+            <div><label>Default Labor Rate ($/hr)</label><input id="s-rate" type="number" step="0.01" min="0"></div>
+            <div><label>Backup Reminder (days)</label><input id="s-bdays" type="number" min="1" step="1"></div>
+            <div class="w"><label>Default Parts/Forward Email</label><input id="s-fto" type="email" placeholder="parts@supplier.com"></div>
+            <div class="w"><button type="button" class="p" id="s-save">Save Settings</button> <span id="s-msg" class="muted"></span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Technician Roster</h3>
+          <div class="rf" style="margin-bottom:10px">
+            <div style="flex:1"><label>Add technician</label><input id="ntech" placeholder="e.g. J. Smith" style="width:100%"></div>
+            <button type="button" class="p" id="addtech">Add</button>
+          </div>
+          <div id="techlist"></div>
+        </div>
+
+        <div class="panel" id="pin-panel">
+          <h3>Admin PIN (Local Mode)</h3>
+          <p class="muted" style="margin-top:0">Prevents accidental access to Admin tabs in this browser. For real team security, enable Firebase Auth roles (see README.md).</p>
+          <div class="f">
+            <div><label>New PIN (4+ chars)</label><input id="pin-new" type="password" autocomplete="new-password" placeholder="••••"></div>
+            <div><label>Confirm PIN</label><input id="pin-conf" type="password" autocomplete="new-password" placeholder="••••"></div>
+            <div class="w">
+              <button type="button" class="p" id="pin-set">Set / Change PIN</button>
+              <button type="button" class="d" id="pin-clear">Remove PIN</button>
+              <button type="button" class="s" id="pin-lock">Lock Now</button>
+            </div>
+            <div class="w muted" id="pin-msg"></div>
+          </div>
+        </div>
+
+        <div class="panel" id="members-panel" hidden>
+          <h3>Team Members & Roles (Firebase)</h3>
+          <p class="muted" style="margin-top:0">Grant <b>admin</b> or <b>tech</b> access to users in <code>orgs/<span id="org-disp"></span>/members</code>. New users can copy their UID from the sign-in banner.</p>
+          <div class="f">
+            <div><label>User UID</label><input id="m-uid" placeholder="Firebase Auth UID"></div>
+            <div><label>Role</label><select id="m-role"><option value="tech">tech</option><option value="admin">admin</option></select></div>
+            <div><label>Name</label><input id="m-name" placeholder="Display name"></div>
+            <div><label>Email</label><input id="m-email" type="email" placeholder="user@shop.com"></div>
+            <div class="w"><button type="button" class="p" id="m-add">Save Member</button></div>
+          </div>
+          <div id="mlist" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATA TAB -->
+    <div id="t-dat" hidden>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Backups & Work Orders</h3>
+          <p class="muted" style="margin-top:0">Last backup: <b id="last-backup">Never</b></p>
+          <div class="rf">
+            <button class="p" id="exj">Export Backup (JSON)</button>
+            <button id="imb">Import Backup…</button>
+            <select id="im-mode">
+              <option value="merge">Merge (keep existing)</option>
+              <option value="replace">Replace ALL</option>
+            </select>
+            <input type="file" id="imf" accept=".json" hidden>
+          </div>
+          <div class="rf" style="margin-top:8px">
+            <button class="d" id="clr">Delete ALL Work Orders</button>
+          </div>
+          <div id="dmsg" class="muted"></div>
+        </div>
+
+        <div class="panel">
+          <h3>VSCOS Work Plan Codes</h3>
+          <p class="muted" style="margin-top:0">Currently loaded: <b id="code-count">0</b> codes. Upload a spreadsheet to update, or download a single <code>index.html</code> with your codes baked in for GitHub Pages.</p>
+          <div class="rf">
+            <button id="xf2-btn">Upload .xlsx / .xls / .csv</button>
+            <input type="file" id="xf2" accept=".xlsx,.xls,.csv" hidden>
+            <button class="p" id="dl-codes">Download index.html (with codes)</button>
+          </div>
+          <div id="cmsg" class="muted"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PRINTABLE SINGLE WORK ORDER -->
+<section id="print-wo"></section>
+
+<datalist id="vl"></datalist>
+<datalist id="tl"></datalist>
+
+<!-- WORK ORDER DIALOG -->
+<dialog id="dlg">
+  <div class="dlg-hd">
+    <div>
+      <b id="dt" style="font-size:17px">New Work Order</b>
+      <div class="muted" id="wo-meta"></div>
+    </div>
+    <div class="row-btns">
+      <button type="button" class="s" id="wo-print">🖨 Print WO</button>
+      <button type="button" class="s" id="x-top">✕</button>
+    </div>
+  </div>
+  <form method="dialog" id="form" class="f c3">
+    <div><label>Vehicle / Unit *</label><input id="veh" required list="vl" placeholder="e.g. Ram 3500 #1"></div>
+    <div><label>Odometer / Hours</label><input id="odo" type="number" step="any"></div>
+    <div><label>Assigned Technician</label><input id="tech" list="tl" placeholder="Unassigned"></div>
+
+    <div><label>Reported By</label><input id="repby" placeholder="Driver / operator"></div>
+    <div><label>Due Date</label><input id="due" type="date"></div>
+    <div><label>Priority</label><select id="pri"><option>Routine</option><option>High</option><option>Down / Out of Service</option></select></div>
+
+    <div><label>Status</label><select id="st"><option>Open</option><option>In Progress</option><option>Waiting Parts</option><option>Completed</option></select></div>
+    <div><label>System (VSC 01–43)</label><select id="sys"></select></div>
+    <div><label>Work Plan Type</label><select id="typ"><option value="">Any</option><option>MANT</option><option>PREV</option><option>INSP</option><option>MINR</option><option>OTHR</option><option>OTIS</option></select></div>
+
+    <div class="w">
+      <label>Find work plan code</label>
+      <input id="cs" placeholder="Search code or description…">
+      <div class="hit" id="hit"></div>
+    </div>
+    <div class="w"><label>Selected work plan *</label><input id="sel" readonly required placeholder="Pick a code above"></div>
+
+    <div><label>Labor Hours</label><input id="lab" type="number" step="0.1" min="0"></div>
+    <div><label>Labor Rate ($/hr)</label><input id="lrate" type="number" step="0.01" min="0"></div>
+    <div><label>Parts / Misc Cost ($)</label><input id="cost" type="number" step="0.01" min="0"></div>
+
+    <div class="w cost-bar" id="cost-summary">
+      <span>Parts: <b id="cs-parts">$0.00</b></span>
+      <span>Labor: <b id="cs-lab">$0.00</b></span>
+      <span>Total WO Cost: <b id="cs-tot">$0.00</b></span>
+      <span id="cs-hint" class="muted"></span>
+    </div>
+
+    <div class="w qa" id="qa">
+      <label>➕ Quick-add part (saves immediately on existing work orders)</label>
+      <div class="qrow">
+        <input id="qpn" placeholder="Part #">
+        <input id="qd" placeholder="Description">
+        <input id="qq" type="number" step="any" value="1" placeholder="Qty">
+        <input id="qc" type="number" step="0.01" placeholder="Unit $">
+        <input id="qv" placeholder="Vendor">
+        <input id="qpo" placeholder="PO #">
+        <button type="button" class="p" id="qadd">+ Add</button>
+      </div>
+      <small id="qmsg" style="color:var(--g)"></small>
+    </div>
+
+    <div class="w">
+      <label>Parts on this work order</label>
+      <div class="wrap">
+        <table id="ptab">
+          <thead>
+            <tr>
+              <th style="width:95px">Part #</th>
+              <th style="min-width:130px">Description</th>
+              <th style="width:55px">Qty</th>
+              <th style="width:76px">Unit $</th>
+              <th style="width:96px">Vendor</th>
+              <th style="width:82px">PO #</th>
+              <th style="width:94px">Status</th>
+              <th style="width:118px">Ord / Rcv</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="pbody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="s" id="padd">+ Add Blank Row</button>
+        <b id="ptot"></b>
+      </div>
+    </div>
+
+    <div class="w"><label>Work / Complaint Notes</label><textarea id="nt" rows="2" placeholder="Symptom, diagnosis, repair summary…"></textarea></div>
+
+    <div class="w">
+      <label>Photos & Attachments (images auto-compressed; PDFs supported)</label>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input type="file" id="att-file" accept="image/*,.pdf" multiple style="flex:1;min-width:180px">
+        <span id="att-msg" class="muted"></span>
+      </div>
+      <div class="thumbs" id="att-list"></div>
+    </div>
+
+    <div class="w">
+      <label>Activity Log & Timestamped Comments</label>
+      <div class="logbox" id="wo-log"></div>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <input id="cmt-in" placeholder="Add a timestamped comment…" style="flex:1">
+        <button type="button" class="s" id="cmt-add">Post</button>
+      </div>
+    </div>
+
+    <div class="w actions">
+      <button class="p" id="save" type="button">Save Work Order</button>
+      <button type="button" id="fwd" class="fb">📤 Forward (Parts / Time)</button>
+      <span class="spacer"></span>
+      <button type="button" id="del" class="s d">Delete</button>
+      <button type="button" id="x">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- FORWARD DIALOG -->
+<dialog id="fdlg" class="sm">
+  <div class="dlg-hd"><b>Forward Work Order</b><button type="button" class="s" id="fx-top">✕</button></div>
+  <div class="f">
+    <div class="w"><label>Send to (email)</label><input id="fto" type="email" placeholder="parts@supplier.com"></div>
+    <div class="w">
+      <label>Request</label>
+      <select id="ftype">
+        <option value="Parts">Parts</option>
+        <option value="Time">Additional maintenance time</option>
+        <option value="Both">Parts + additional maintenance time</option>
+      </select>
+    </div>
+    <div><label>Additional hours needed</label><input id="fhrs" type="number" step="0.1" min="0"></div>
+    <div><label>Needed by</label><input id="fdate" type="date"></div>
+    <div class="w"><label>Message</label><textarea id="fnote" rows="3"></textarea></div>
+    <div class="w actions">
+      <button class="p" id="fsend" type="button">📧 Save & Open Email</button>
+      <button type="button" id="fcopy">Copy & Save</button>
+      <span class="spacer"></span>
+      <button type="button" id="fx">Cancel</button>
+    </div>
+    <div class="w muted" id="flog" style="font-size:12px"></div>
+  </div>
+</dialog>
+
+<!-- VEHICLE PROFILE & HISTORY DIALOG -->
+<dialog id="vdlg">
+  <div class="dlg-hd">
+    <b id="vd-title" style="font-size:17px">Vehicle Profile</b>
+    <div class="row-btns">
+      <button type="button" class="s p" id="vd-new-wo">+ New WO for Unit</button>
+      <button type="button" class="s" id="vd-close">✕</button>
+    </div>
+  </div>
+  <div class="f c3">
+    <div><label>Unit Name / ID *</label><input id="vp-name"></div>
+    <div><label>Bumper / Plate #</label><input id="vp-plate"></div>
+    <div>
+      <label>Unit Status</label>
+      <select id="vp-status"><option>Active</option><option>In Shop</option><option>Down / OOS</option><option>Retired</option></select>
+    </div>
+    <div><label>Year</label><input id="vp-year" placeholder="e.g. 2022"></div>
+    <div><label>Make</label><input id="vp-make" placeholder="e.g. Ram"></div>
+    <div><label>Model</label><input id="vp-model" placeholder="e.g. 3500"></div>
+    <div style="grid-column:span 2"><label>VIN / Serial #</label><input id="vp-vin"></div>
+    <div><label>Current Odometer / Hours</label><input id="vp-odo" type="number" step="any"></div>
+    <div class="w"><label>Vehicle Notes</label><textarea id="vp-notes" rows="2"></textarea></div>
+    <div class="w" style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="p" id="vp-save">Save Profile</button>
+      <button type="button" class="d s" id="vp-del">Remove from Fleet List</button>
+      <span id="vp-msg" class="muted"></span>
+    </div>
+  </div>
+
+  <div class="section-sub" style="margin-top:16px">PM (Preventive Maintenance) Schedules</div>
+  <div class="wrap" style="margin-top:6px">
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Every (mi/hrs)</th><th>Every (days)</th><th>Last (mi/hrs)</th><th>Last Date</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody id="vp-pms"></tbody>
+    </table>
+  </div>
+  <div class="rf" style="margin-top:8px;margin-bottom:6px">
+    <div><label>Service Name</label><input id="pm-name" placeholder="e.g. Oil Change"></div>
+    <div style="width:110px"><label>Interval mi/hrs</label><input id="pm-imi" type="number" style="width:100%"></div>
+    <div style="width:100px"><label>Interval days</label><input id="pm-idays" type="number" style="width:100%"></div>
+    <div style="width:110px"><label>Last mi/hrs</label><input id="pm-lmi" type="number" style="width:100%"></div>
+    <div><label>Last Date</label><input id="pm-ldate" type="date"></div>
+    <button type="button" class="s p" id="pm-add">+ Add PM</button>
+  </div>
+
+  <div class="section-sub" style="margin-top:16px">Service History</div>
+  <div class="stats" id="vp-stats" style="margin-top:8px"></div>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>WO #</th><th>Date</th><th>Code</th><th>Description</th><th>Odo/Hrs</th><th>Status</th><th>Labor</th><th>Parts</th><th>Total</th><th></th></tr></thead>
+      <tbody id="vp-hist"></tbody>
+    </table>
+  </div>
+</dialog>
+
+<!-- PIN UNLOCK DIALOG -->
+<dialog id="pindlg" class="sm">
+  <div class="dlg-hd"><b>Enter Admin PIN</b><button type="button" class="s" id="pinx">✕</button></div>
+  <div class="f">
+    <div class="w"><input id="pin-in" type="password" placeholder="PIN" autocomplete="current-password"></div>
+    <div class="w muted" id="pin-err" style="color:var(--rd)"></div>
+    <div class="w actions">
+      <button type="button" class="p" id="pin-go">Unlock Admin</button>
+      <span class="spacer"></span>
+      <button type="button" id="pin-cancel">Cancel</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- IMAGE LIGHTBOX -->
+<dialog id="imgdlg">
+  <div class="dlg-hd"><b id="img-cap">Attachment</b><button type="button" class="s" id="img-close">✕</button></div>
+  <div class="lightbox"><img id="img-full" alt=""></div>
+</dialog>
+
+<script id="embedded-codes">/* EMBEDDED_CODES_START */window.CODES = [];/* EMBEDDED_CODES_END */</script>
+<script>
+if (!Array.isArray(window.CODES) || !window.CODES.length) {
+  try {
+    var _c = localStorage.getItem("codes");
+    window.CODES = _c ? JSON.parse(_c) : [];
+  } catch (e) {
+    window.CODES = [];
+  }
+}
+</script>
+<script type="module">
+/* ====== FIREBASE CONFIG (leave apiKey empty to run in local-only mode) ====== */
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  appId: ""
+};
+/* Shared organization ID in Firestore (orgs/<ORG_ID>/workOrders) */
+const ORG_ID = "default-shop";
+
+/* ====== CONSTANTS & STATE ====== */
+const SYS = {
+  "01":"Engine","02":"Ignition","03":"Emission","04":"Cooling","05":"Fuel / Air","06":"Charging / Battery",
+  "07":"Exhaust","08":"Electrical","09":"Lighting","10":"Starting","11":"Clutch","12":"Transmission",
+  "13":"Transfer Case","14":"Power Take Off","15":"Drive Line","16":"Differential / Axle","17":"Suspension",
+  "18":"Wheel / Tire","19":"Steering","20":"Brakes","21":"Warning Devices","22":"Air System","23":"Hydraulic",
+  "24":"Air Conditioning","25":"Heater / Defroster","26":"Wiper","27":"Meters / Gauges","28":"Chassis / Frame",
+  "29":"Body","30":"Winch","31":"Towing Device","32":"Outrigger","33":"User Supplied","34":"Periodic Inspection",
+  "35":"Periodic Inspection (Specific)","36":"Fuel Servicing","37":"Fire Fighting","38":"Distribution / De-icer",
+  "39":"Sweeper","40":"Construction","41":"463L / MHE","42":"Boom","43":"Customer Service / Misc"
+};
+const KNOWN_STATUSES = ["Open","In Progress","Waiting Parts","Completed"];
+const PST = ["Needed","Ordered","Received"];
+const DEFAULT_SETTINGS = { shopName: "Work Order Dashboard", laborRate: 0, backupDays: 14, defaultEmail: "", techs: [], adminPinHash: "" };
+
+const $ = id => document.getElementById(id);
+const live = !!firebaseConfig.apiKey;
+const mem = {};
+let quotaWarned = false;
+
+let WO = [], FLEET = [], SETTINGS = { ...DEFAULT_SETTINGS }, MEMBERS = [];
+let P = [], FW = [], HIST = [], ATT = [], LAST_HITS = [];
+let cur = null, curVehName = null;
+let sortKey = "num", sortDir = -1, activeCard = "";
+let db = null, stg = null, fb = null, user = null, userRole = live ? "none" : "admin";
+let adminUnlocked = false;
+let unsubWO = null, unsubFleet = null, unsubCfg = null, unsubMem = null;
+
+/* ====== HELPERS ====== */
+const ea = s => String(s ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const money = n => "$" + (+n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const today = () => new Date().toISOString().slice(0, 10);
+const nowIso = () => new Date().toISOString();
+const fmtTs = iso => iso ? String(iso).slice(0, 16).replace("T", " ") : "";
+const actor = () => user ? (user.displayName || user.email || "User") : "Local User";
+const statusCls = s => KNOWN_STATUSES.includes(s) ? s.replace(/\s+/g, "") : "OtherStatus";
+const priCls = p => p === "Down / Out of Service" ? "Down" : (p === "High" ? "High" : "");
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+function showErr(m) {
+  const n = $("note");
+  n.textContent = "Error: " + m;
+  n.hidden = false;
+}
+function clearErr() { $("note").hidden = true; $("note").textContent = ""; }
+
+window.addEventListener("error", e => showErr(e.message));
+window.addEventListener("unhandledrejection", e => showErr(e.reason && e.reason.message || e.reason));
+
+const store = {
+  get(k) {
+    try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; }
+  },
+  set(k, v) {
+    try {
+      localStorage.setItem(k, v);
+      return true;
+    } catch (e) {
+      mem[k] = v;
+      if (!quotaWarned) {
+        quotaWarned = true;
+        showErr("Browser storage is full or unavailable — changes are only kept in memory until you export a backup or remove large attachments.");
+      }
+      return false;
+    }
+  }
+};
+
+function updateOnline() {
+  const p = $("net-pill");
+  if (navigator.onLine) { p.textContent = "Online"; p.className = "pill ok"; }
+  else { p.textContent = "Offline"; p.className = "pill warnp"; }
+}
+window.addEventListener("online", updateOnline);
+window.addEventListener("offline", updateOnline);
+updateOnline();
+
+async function hashPin(pin) {
+  const str = "wo-dash-v2:" + pin;
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  // Deterministic fallback for non-HTTPS contexts where Web Crypto is absent
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return "fnv-" + (h >>> 0).toString(16);
+}
+
+function isAdmin() {
+  if (live) return userRole === "admin";
+  if (!SETTINGS.adminPinHash) return true;
+  return adminUnlocked;
+}
+
+/* ====== DATA NORMALIZATION (v1 -> v2 compatible) ====== */
+function normalizePart(p) {
+  return {
+    pn: String(p?.pn ?? ""),
+    desc: String(p?.desc ?? ""),
+    qty: p?.qty ?? "1",
+    cost: p?.cost ?? "",
+    vendor: String(p?.vendor ?? ""),
+    po: String(p?.po ?? ""),
+    status: PST.includes(p?.status) ? p.status : "Needed",
+    orderedDate: String(p?.orderedDate ?? ""),
+    receivedDate: String(p?.receivedDate ?? ""),
+    added: String(p?.added ?? "")
+  };
+}
+
+function normalizeWO(w) {
+  const num = Number(w?.num) || 0;
+  const created = w?.createdAt || (w?.date ? w.date + "T08:00:00.000Z" : nowIso());
+  const status = w?.status || "Open";
+  return {
+    id: String(w?.id || num || uid()),
+    num,
+    date: String(w?.date || created.slice(0, 10)),
+    createdAt: created,
+    updatedAt: String(w?.updatedAt || created),
+    completedAt: w?.completedAt || (status === "Completed" ? (w?.updatedAt || created) : ""),
+    dueDate: String(w?.dueDate || ""),
+    vehicle: String(w?.vehicle || ""),
+    odometer: w?.odometer ?? "",
+    code: String(w?.code || ""),
+    desc: String(w?.desc || ""),
+    type: String(w?.type || ""),
+    system: String(w?.system || (w?.code || "").slice(0, 2)),
+    priority: w?.priority || "Routine",
+    status,
+    tech: String(w?.tech || ""),
+    reportedBy: String(w?.reportedBy || ""),
+    labor: w?.labor ?? "",
+    laborRate: (w?.laborRate !== undefined && w?.laborRate !== "") ? w.laborRate : "",
+    cost: w?.cost ?? "",
+    notes: String(w?.notes || ""),
+    parts: Array.isArray(w?.parts) ? w.parts.map(normalizePart) : [],
+    forwards: Array.isArray(w?.forwards) ? w.forwards.map(f => ({ ...f })) : [],
+    history: Array.isArray(w?.history) ? w.history.map(h => ({ ...h })) : [],
+    attachments: Array.isArray(w?.attachments) ? w.attachments.map(a => ({ ...a })) : []
+  };
+}
+
+function normalizeVehicle(v) {
+  if (typeof v === "string") {
+    return { id: uid(), name: v.trim(), plate: "", year: "", make: "", model: "", vin: "", odometer: "", status: "Active", notes: "", pms: [] };
+  }
+  return {
+    id: String(v?.id || uid()),
+    name: String(v?.name || "").trim(),
+    plate: String(v?.plate || ""),
+    year: String(v?.year || ""),
+    make: String(v?.make || ""),
+    model: String(v?.model || ""),
+    vin: String(v?.vin || ""),
+    odometer: v?.odometer ?? "",
+    status: v?.status || "Active",
+    notes: String(v?.notes || ""),
+    pms: Array.isArray(v?.pms) ? v.pms.map(pm => ({
+      id: String(pm?.id || uid()),
+      name: String(pm?.name || ""),
+      intervalMi: pm?.intervalMi ?? "",
+      intervalDays: pm?.intervalDays ?? "",
+      lastMi: pm?.lastMi ?? "",
+      lastDate: String(pm?.lastDate || "")
+    })) : []
+  };
+}
+
+function normalizeFleet(raw) {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set(), out = [];
+  raw.map(normalizeVehicle).filter(v => v.name).forEach(v => {
+    if (!seen.has(v.name)) { seen.add(v.name); out.push(v); }
+  });
+  return out;
+}
+
+function woPartsCost(w) {
+  if (w.parts && w.parts.length) {
+    return w.parts.reduce((s, p) => s + (+p.qty || 0) * (+p.cost || 0), 0);
+  }
+  return +w.cost || 0;
+}
+function woLaborRate(w) {
+  return (w.laborRate !== "" && w.laborRate !== undefined && w.laborRate !== null)
+    ? (+w.laborRate || 0)
+    : (+SETTINGS.laborRate || 0);
+}
+function woLaborCost(w) { return (+w.labor || 0) * woLaborRate(w); }
+function woTotalCost(w) { return woPartsCost(w) + woLaborCost(w); }
+function isOverdue(w) { return !!(w.dueDate && w.status !== "Completed" && w.dueDate < today()); }
+function daysBetween(isoA, isoB) {
+  const a = new Date(isoA).getTime(), b = new Date(isoB).getTime();
+  if (isNaN(a) || isNaN(b)) return null;
+  return Math.max(0, (b - a) / 86400000);
+}
+
+/* ====== PM CALCULATIONS ====== */
+function getVehicleMaxOdo(name) {
+  const prof = FLEET.find(v => v.name === name);
+  let mx = +prof?.odometer || 0;
+  WO.forEach(w => { if (w.vehicle === name && (+w.odometer || 0) > mx) mx = +w.odometer; });
+  return mx;
+}
+function pmStatus(pm, curOdo) {
+  let state = "ok", reasons = [];
+  const iMi = +pm.intervalMi || 0, lMi = +pm.lastMi || 0;
+  if (iMi > 0) {
+    const dueMi = lMi + iMi, rem = dueMi - curOdo;
+    if (curOdo >= dueMi) { state = "due"; reasons.push(`Overdue by ${Math.round(curOdo - dueMi)} mi/hrs`); }
+    else if (rem <= iMi * 0.1) { if (state !== "due") state = "soon"; reasons.push(`Due in ${Math.round(rem)} mi/hrs`); }
+    else reasons.push(`Next @ ${dueMi}`);
+  }
+  const iDays = +pm.intervalDays || 0;
+  if (iDays > 0 && pm.lastDate) {
+    const dueTs = new Date(pm.lastDate + "T00:00:00").getTime() + iDays * 86400000;
+    const remDays = Math.ceil((dueTs - Date.now()) / 86400000);
+    if (remDays <= 0) { state = "due"; reasons.push(`Overdue by ${Math.abs(remDays)}d`); }
+    else if (remDays <= 14) { if (state !== "due") state = "soon"; reasons.push(`Due in ${remDays}d`); }
+    else reasons.push(`Next ${new Date(dueTs).toISOString().slice(0, 10)}`);
+  }
+  return { state, text: reasons.join(" · ") || "Scheduled" };
+}
+function allPMAlerts() {
+  const alerts = [];
+  FLEET.forEach(v => {
+    const odo = getVehicleMaxOdo(v.name);
+    (v.pms || []).forEach(pm => {
+      const s = pmStatus(pm, odo);
+      if (s.state === "due" || s.state === "soon") alerts.push({ vehicle: v.name, pm: pm.name, ...s });
+    });
+  });
+  return alerts;
+}
+
+/* ====== INIT & SYNC ====== */
+$("sys").innerHTML = '<option value="">All systems</option>' + Object.entries(SYS).map(([k, v]) => `<option value="${k}">${k} – ${ea(v)}</option>`).join("");
+$("mode").textContent = live ? `Firebase (${ORG_ID})` : "Local mode";
+
+function applyHeader() {
+  $("shop-title").textContent = "🚛 " + (SETTINGS.shopName || "Work Order Dashboard");
+  document.title = SETTINGS.shopName || "Work Order Dashboard";
+  const rp = $("role-pill");
+  if (live && user) {
+    rp.hidden = false;
+    rp.textContent = userRole === "admin" ? "Admin" : (userRole === "tech" ? "Tech" : "Pending Access");
+    rp.className = "pill " + (userRole === "admin" ? "ok" : (userRole === "tech" ? "" : "warnp"));
+  } else {
+    rp.hidden = true;
+  }
+  const bn = $("admin-sec-banner");
+  if (live) {
+    if (userRole === "admin") { bn.hidden = true; }
+    else { bn.hidden = false; bn.textContent = "Read-only / limited Admin view — your role is " + userRole + "."; }
+  } else if (!SETTINGS.adminPinHash) {
+    bn.hidden = false;
+    bn.innerHTML = '<span>Admin is unlocked (no PIN set). Set a PIN in <b>Settings</b> for local protection, or enable Firebase Auth roles for team security.</span>';
+  } else {
+    bn.hidden = true;
+  }
+}
+
+function updateBackupBanner() {
+  const last = store.get("lastBackup");
+  $("last-backup").textContent = last ? fmtTs(last) : "Never";
+  const bw = $("backup-warn");
+  if (live || WO.length === 0) { bw.hidden = true; return; }
+  const maxDays = Math.max(1, +SETTINGS.backupDays || 14);
+  if (!last) {
+    bw.hidden = false;
+    bw.innerHTML = '<span>Local mode: You have work orders that have <b>never been backed up</b>. Export a JSON backup from Admin → Data.</span><button type="button" class="s" id="bw-go">Go to Backup</button>';
+    $("bw-go").onclick = () => { view("a"); switchTab("dat"); };
+    return;
+  }
+  const d = daysBetween(last, nowIso());
+  if (d !== null && d >= maxDays) {
+    bw.hidden = false;
+    bw.innerHTML = `<span>Last JSON backup was <b>${Math.floor(d)} days ago</b>. Consider backing up in Admin → Data.</span><button type="button" class="s" id="bw-go">Backup Now</button>`;
+    $("bw-go").onclick = () => { view("a"); switchTab("dat"); };
+  } else {
+    bw.hidden = true;
+  }
+}
+
+function unsubAll() {
+  [unsubWO, unsubFleet, unsubCfg, unsubMem].forEach(fn => { if (typeof fn === "function") fn(); });
+  unsubWO = unsubFleet = unsubCfg = unsubMem = null;
+}
+
+async function init() {
+  if (live) {
+    const [A, Au, F, St] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js")
+    ]);
+    const app = A.initializeApp(firebaseConfig);
+    const auth = Au.getAuth(app);
+    db = F.getFirestore(app);
+    stg = firebaseConfig.storageBucket ? St.getStorage(app) : null;
+    fb = { Au, F, St, auth };
+
+    $("pin-panel").hidden = true;
+    $("members-panel").hidden = false;
+    $("org-disp").textContent = ORG_ID;
+    $("auth").onclick = () => user ? Au.signOut(auth) : Au.signInWithPopup(auth, new Au.GoogleAuthProvider());
+
+    Au.onAuthStateChanged(auth, async u => {
+      unsubAll();
+      user = u;
+      $("who").textContent = u ? (u.displayName || u.email) : "";
+      $("auth").textContent = u ? "Sign out" : "Sign in";
+      if (!u) {
+        userRole = "none"; WO = []; FLEET = []; MEMBERS = [];
+        $("mode-note").hidden = false;
+        $("mode-note").innerHTML = '<span>Sign in with Google to access shared work orders for <b>' + ea(ORG_ID) + '</b>.</span>';
+        applyHeader(); draw(); return;
+      }
+      try {
+        const ms = await F.getDoc(F.doc(db, "orgs", ORG_ID, "members", u.uid));
+        userRole = ms.exists() ? (ms.data().role || "tech") : "none";
+      } catch (e) {
+        userRole = "none";
+        showErr("Could not read member role: " + e.message);
+      }
+      applyHeader();
+      if (userRole === "none") {
+        $("mode-note").hidden = false;
+        $("mode-note").innerHTML = `<span>Your account is signed in but not yet assigned to <b>${ea(ORG_ID)}</b>. Ask an admin to add UID: <code>${ea(u.uid)}</code></span><button class="s" id="cp-uid">Copy UID</button>`;
+        $("cp-uid").onclick = () => copyText(u.uid, "UID copied.");
+        WO = []; FLEET = []; MEMBERS = []; draw(); return;
+      }
+      $("mode-note").hidden = true;
+
+      unsubWO = F.onSnapshot(
+        F.query(F.collection(db, "orgs", ORG_ID, "workOrders"), F.orderBy("num", "desc")),
+        snap => { WO = snap.docs.map(d => normalizeWO({ id: d.id, ...d.data() })); draw(); },
+        err => showErr("Work orders sync: " + err.message)
+      );
+      unsubFleet = F.onSnapshot(
+        F.doc(db, "orgs", ORG_ID, "settings", "fleet"),
+        snap => { FLEET = snap.exists() ? normalizeFleet(snap.data().list || []) : []; afterDraw(); },
+        err => showErr("Fleet sync: " + err.message)
+      );
+      unsubCfg = F.onSnapshot(
+        F.doc(db, "orgs", ORG_ID, "settings", "config"),
+        snap => {
+          if (snap.exists()) SETTINGS = { ...DEFAULT_SETTINGS, ...snap.data() };
+          applyHeader(); syncSettingsUI(); draw();
+        },
+        err => showErr("Settings sync: " + err.message)
+      );
+      if (userRole === "admin") {
+        unsubMem = F.onSnapshot(
+          F.collection(db, "orgs", ORG_ID, "members"),
+          snap => { MEMBERS = snap.docs.map(d => ({ uid: d.id, ...d.data() })); renderMembers(); },
+          () => {}
+        );
+        if (location.hash === "#admin" && $("v-admin").hidden) view("a");
+      }
+    });
+  } else {
+    $("auth").style.display = "none";
+    $("pin-panel").hidden = false;
+    $("members-panel").hidden = true;
+    const savedCfg = JSON.parse(store.get("cfg") || "null");
+    if (savedCfg) SETTINGS = { ...DEFAULT_SETTINGS, ...savedCfg };
+    // Migrate legacy default forward email if present
+    const legacyFto = store.get("fto");
+    if (legacyFto && !SETTINGS.defaultEmail) SETTINGS.defaultEmail = legacyFto;
+    FLEET = normalizeFleet(JSON.parse(store.get("veh") || "[]"));
+    WO = (JSON.parse(store.get("wo") || "[]")).map(normalizeWO);
+    $("mode-note").hidden = false;
+    $("mode-note").innerHTML = '<span>Local-only mode (saved in this browser). Add your Firebase config in <code>index.html</code> to sync across devices &amp; share with a team.</span>';
+    applyHeader(); syncSettingsUI(); draw();
+    if (location.hash === "#admin") view("a");
+  }
+}
+
+/* ====== STORAGE WRITE HELPERS ====== */
+async function persistWO(w) {
+  if (live) {
+    const { F } = fb;
+    const { id, ...data } = w;
+    await F.setDoc(F.doc(db, "orgs", ORG_ID, "workOrders", String(w.num)), data);
+  } else {
+    store.set("wo", JSON.stringify(WO));
+  }
+}
+async function nextWONum() {
+  if (live) {
+    const { F } = fb;
+    const ref = F.doc(db, "orgs", ORG_ID, "counters", "wo");
+    return await F.runTransaction(db, async tx => {
+      const snap = await tx.get(ref);
+      const localMax = Math.max(1000, ...WO.map(w => +w.num || 0));
+      const curNext = snap.exists() ? (+snap.data().nextNum || 1001) : (localMax + 1);
+      const assigned = Math.max(curNext, localMax + 1);
+      tx.set(ref, { nextNum: assigned + 1 }, { merge: true });
+      return assigned;
+    });
+  }
+  return Math.max(1000, ...WO.map(w => +w.num || 0)) + 1;
+}
+async function saveFleet() {
+  if (live) {
+    if (!user || userRole !== "admin") return alert("Admin access required to update fleet profiles.");
+    const { F } = fb;
+    await F.setDoc(F.doc(db, "orgs", ORG_ID, "settings", "fleet"), { list: FLEET });
+  } else {
+    store.set("veh", JSON.stringify(FLEET));
+  }
+  afterDraw();
+}
+async function saveSettings() {
+  if (live) {
+    if (!user || userRole !== "admin") return alert("Admin access required.");
+    const { F } = fb;
+    const { adminPinHash, ...clean } = SETTINGS;
+    await F.setDoc(F.doc(db, "orgs", ORG_ID, "settings", "config"), clean);
+  } else {
+    store.set("cfg", JSON.stringify(SETTINGS));
+  }
+  applyHeader(); syncSettingsUI(); draw();
+}
+
+function allTechs() {
+  return [...new Set([...(SETTINGS.techs || []), ...WO.map(w => w.tech).filter(Boolean)])].sort();
+}
+function allVehNames() {
+  return [...new Set([...FLEET.map(v => v.name), ...WO.map(w => w.vehicle).filter(Boolean)])].sort();
+}
+
+/* ====== DASHBOARD RENDER ====== */
+function draw() {
+  const q = $("q").value.trim().toLowerCase();
+  const fs = $("fs").value;
+  const fp = $("fp").value;
+  const ft = $("ft").value;
+
+  const counts = { Open: 0, "In Progress": 0, "Waiting Parts": 0, Completed: 0, down: 0, overdue: 0 };
+  WO.forEach(w => {
+    if (Object.prototype.hasOwnProperty.call(counts, w.status)) counts[w.status]++;
+    if (w.priority === "Down / Out of Service" && w.status !== "Completed") counts.down++;
+    if (isOverdue(w)) counts.overdue++;
+  });
+
+  const statDef = [
+    ["Open", counts.Open, "Open", "s-open"],
+    ["In Progress", counts["In Progress"], "In Progress", "s-prog"],
+    ["Waiting Parts", counts["Waiting Parts"], "Waiting Parts", "s-wait"],
+    ["Completed", counts.Completed, "Completed", ""],
+    ["DOWN", counts.down, "Down / OOS", "s-down"],
+    ["OVERDUE", counts.overdue, "Overdue", "s-over"],
+    ["", WO.length, "All WOs", ""]
+  ];
+  $("stats").innerHTML = statDef.map(([k, v, lbl, cls]) =>
+    `<div class="stat ${cls} ${activeCard === k && (k !== "" || (!fs && !fp)) ? "active" : ""}" data-s="${ea(k)}"><b>${v}</b><span>${ea(lbl)}</span></div>`
+  ).join("");
+  $("stats").querySelectorAll(".stat").forEach(el => el.onclick = () => {
+    const k = el.dataset.s;
+    activeCard = k;
+    if (k === "DOWN") { $("fs").value = ""; $("fp").value = "Down / Out of Service"; }
+    else if (k === "OVERDUE") { $("fs").value = ""; $("fp").value = ""; }
+    else { $("fs").value = k; $("fp").value = ""; }
+    draw();
+  });
+
+  let list = WO.filter(w => {
+    if (activeCard === "OVERDUE" && !isOverdue(w)) return false;
+    if (activeCard === "DOWN" && w.status === "Completed") return false;
+    if (fs && w.status !== fs) return false;
+    if (fp && w.priority !== fp) return false;
+    if (ft && w.tech !== ft) return false;
+    if (!q) return true;
+    const hay = [
+      "wo-" + w.num, w.num, w.date, w.dueDate, w.vehicle, w.code, w.desc, w.type,
+      w.tech, w.reportedBy, w.priority, w.status, w.notes,
+      ...(w.parts || []).map(p => p.pn + " " + p.desc + " " + p.vendor + " " + p.po),
+      ...(w.history || []).map(h => h.text)
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  const valFor = (w, k) => {
+    if (k === "num") return +w.num || 0;
+    if (k === "total") return woTotalCost(w);
+    return String(w[k] || "").toLowerCase();
+  };
+  list.sort((a, b) => {
+    const av = valFor(a, sortKey), bv = valFor(b, sortKey);
+    if (av < bv) return -1 * sortDir;
+    if (av > bv) return 1 * sortDir;
+    return 0;
+  });
+
+  document.querySelectorAll("th.sort").forEach(th => {
+    const base = th.dataset.lbl || th.textContent.replace(/ [↑↓]$/, "");
+    th.dataset.lbl = base;
+    th.textContent = th.dataset.sort === sortKey ? `${base} ${sortDir > 0 ? "↑" : "↓"}` : base;
+  });
+
+  $("rows").innerHTML = list.map(w => {
+    const over = isOverdue(w);
+    const down = w.priority === "Down / Out of Service" && w.status !== "Completed";
+    const fwdHrs = (w.forwards || []).reduce((a, f) => a + (+f.hrs || 0), 0);
+    const badges = [
+      w.parts && w.parts.length ? `<span class="tag Completed">🔩 ${w.parts.length}</span>` : "",
+      w.forwards && w.forwards.length ? `<span class="tag Completed">📤 ${w.forwards.length}${fwdHrs ? " +" + fwdHrs + "h" : ""}</span>` : "",
+      w.attachments && w.attachments.length ? `<span class="tag Completed">📎 ${w.attachments.length}</span>` : "",
+      over ? `<span class="tag Overdue">Overdue</span>` : ""
+    ].filter(Boolean).join(" ");
+    return `<tr class="${down ? "row-down" : ""} ${over ? "row-over" : ""}">
+      <td><b>WO-${ea(w.num)}</b></td>
+      <td style="white-space:nowrap">${ea(w.date)}</td>
+      <td style="white-space:nowrap">${w.dueDate ? ea(w.dueDate) : '<span class="muted">—</span>'}</td>
+      <td>${ea(w.vehicle)}</td>
+      <td><code>${ea(w.code)}</code></td>
+      <td>${ea(w.desc)} ${badges}</td>
+      <td>${ea(w.tech) || '<span class="muted">—</span>'}</td>
+      <td class="${priCls(w.priority)}" style="white-space:nowrap">${ea(w.priority)}</td>
+      <td><span class="tag ${statusCls(w.status)}">${ea(w.status)}</span></td>
+      <td style="white-space:nowrap">${money(woTotalCost(w))}</td>
+      <td><div class="row-btns">
+        <button class="s" data-open="${ea(w.id)}">Open</button>
+        <button class="s" data-pr="${ea(w.id)}" title="Print Work Order">🖨</button>
+      </div></td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="11" class="muted" style="text-align:center;padding:18px">No matching work orders.</td></tr>';
+
+  $("rows").querySelectorAll("button[data-open]").forEach(b => b.onclick = () => edit(WO.find(w => w.id === b.dataset.open)));
+  $("rows").querySelectorAll("button[data-pr]").forEach(b => b.onclick = () => {
+    const w = WO.find(x => x.id === b.dataset.pr);
+    if (w) printWO(w);
+  });
+
+  afterDraw();
+}
+
+document.querySelectorAll("th.sort").forEach(th => th.onclick = () => {
+  const k = th.dataset.sort;
+  if (sortKey === k) sortDir *= -1;
+  else { sortKey = k; sortDir = k === "num" || k === "date" || k === "total" ? -1 : 1; }
+  draw();
+});
+$("q").oninput = draw;
+["fs","fp","ft"].forEach(i => $(i).onchange = () => {
+  if (i === "fs" || i === "fp") activeCard = "";
+  draw();
+});
+
+function afterDraw() {
+  const vehs = allVehNames();
+  const techs = allTechs();
+  $("vl").innerHTML = vehs.map(v => `<option value="${ea(v)}">`).join("");
+  $("tl").innerHTML = techs.map(t => `<option value="${ea(t)}">`).join("");
+
+  const kFt = $("ft").value, kRv = $("rv").value, kRs = $("rs").value, kRt = $("rtech").value;
+  $("ft").innerHTML = '<option value="">All techs</option>' + techs.map(t => `<option value="${ea(t)}">${ea(t)}</option>`).join("");
+  $("ft").value = kFt;
+  $("rv").innerHTML = '<option value="">All vehicles</option>' + vehs.map(v => `<option value="${ea(v)}">${ea(v)}</option>`).join("");
+  $("rv").value = kRv;
+  $("rs").innerHTML = '<option value="">All systems</option>' + Object.entries(SYS).map(([k, v]) => `<option value="${k}">${k} – ${ea(v)}</option>`).join("");
+  $("rs").value = kRs;
+  $("rtech").innerHTML = '<option value="">All techs</option>' + techs.map(t => `<option value="${ea(t)}">${ea(t)}</option>`).join("");
+  $("rtech").value = kRt;
+
+  // PM Alert Banner
+  const alerts = allPMAlerts();
+  const pmb = $("pm-alert");
+  if (alerts.length) {
+    const dues = alerts.filter(a => a.state === "due").length;
+    const soons = alerts.length - dues;
+    pmb.hidden = false;
+    pmb.innerHTML = `<span>🛠 PM Alerts: <b>${dues} overdue</b>, <b>${soons} due soon</b> (${alerts.slice(0, 3).map(a => ea(a.vehicle + " – " + a.pm)).join(", ")}${alerts.length > 3 ? "…" : ""})</span><button type="button" class="s" id="pm-go">View Vehicles</button>`;
+    $("pm-go").onclick = () => { view("a"); switchTab("veh"); };
+  } else {
+    pmb.hidden = true;
+  }
+
+  updateBackupBanner();
+  renderVehicles();
+  renderTechs();
+  if (!$("v-admin").hidden) {
+    if (!$("t-rep").hidden) report();
+    if (!$("t-parts").hidden) renderPartsQueue();
+  }
+}
+
+/* ====== WORK PLAN CODE PICKER (no "|" delimiter bug) ====== */
+function hits() {
+  const q = $("cs").value.toLowerCase(), sy = $("sys").value, t = $("typ").value;
+  LAST_HITS = CODES.filter(c =>
+    (!sy || String(c[1]).startsWith(sy)) &&
+    (!t || c[0] === t) &&
+    (!q || (c[1] + " " + c[2] + " " + c[3]).toLowerCase().includes(q))
+  ).slice(0, 60);
+  $("hit").innerHTML = LAST_HITS.map((c, i) =>
+    `<div data-idx="${i}"><code>${ea(c[1])}</code>${ea(c[3])} <small class="muted">[${ea(c[0])}]</small></div>`
+  ).join("") || '<div class="muted">No match</div>';
+  $("hit").querySelectorAll("div[data-idx]").forEach(d => d.onclick = () => {
+    const c = LAST_HITS[+d.dataset.idx];
+    if (!c) return;
+    $("sel").value = `${c[1]} – ${c[3]}`;
+    $("sel").dataset.t = c[0];
+    $("sel").dataset.k = c[1];
+    $("sel").dataset.d = c[3];
+  });
+}
+["cs","sys","typ"].forEach(i => $(i).oninput = hits);
+
+/* ====== WORK ORDER EDIT / CREATE / SAVE / DELETE ====== */
+function addLog(text, by) {
+  HIST.push({ at: nowIso(), by: by || actor(), text });
+  renderLog();
+}
+function renderLog() {
+  $("wo-log").innerHTML = HIST.length
+    ? [...HIST].reverse().map(h => `<div class="logitem"><span class="ts">${ea(fmtTs(h.at))}</span><span class="who">${ea(h.by || "")}</span>${ea(h.text)}</div>`).join("")
+    : '<div class="muted">No activity recorded yet.</div>';
+}
+$("cmt-add").onclick = () => {
+  const t = $("cmt-in").value.trim();
+  if (!t) return;
+  addLog("Comment: " + t);
+  $("cmt-in").value = "";
+};
+$("cmt-in").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("cmt-add").click(); } };
+
+function updateCostSummary() {
+  const partsSum = P.length ? P.reduce((a, p) => a + (+p.qty || 0) * (+p.cost || 0), 0) : (+$("cost").value || 0);
+  const hrs = +$("lab").value || 0;
+  const rate = $("lrate").value !== "" ? (+$("lrate").value || 0) : (+SETTINGS.laborRate || 0);
+  const labSum = hrs * rate;
+  $("cs-parts").textContent = money(partsSum);
+  $("cs-lab").textContent = money(labSum);
+  $("cs-tot").textContent = money(partsSum + labSum);
+  $("cs-hint").textContent = P.length ? "(Parts summed from table)" : "(Using manual Parts/Misc cost)";
+}
+["lab","lrate","cost"].forEach(i => $(i).oninput = updateCostSummary);
+
+function edit(w, presetVehicle) {
+  cur = w || null;
+  $("dt").textContent = w ? `Work Order WO-${w.num}` : "New Work Order";
+  $("wo-meta").textContent = w
+    ? `Created ${fmtTs(w.createdAt)} · Updated ${fmtTs(w.updatedAt)}${w.completedAt ? " · Completed " + fmtTs(w.completedAt) : ""}`
+    : "Draft — WO number assigned on save";
+  const g = (i, v) => $(i).value = v ?? "";
+  g("veh", w ? w.vehicle : (presetVehicle || ""));
+  g("odo", w?.odometer);
+  g("tech", w?.tech);
+  g("repby", w?.reportedBy);
+  g("due", w?.dueDate);
+  g("pri", w?.priority || "Routine");
+  g("st", w?.status || "Open");
+  g("lab", w?.labor);
+  g("lrate", w && w.laborRate !== "" ? w.laborRate : (SETTINGS.laborRate || ""));
+  g("cost", w?.cost);
+  g("nt", w?.notes);
+  g("cs", ""); g("sys", ""); g("typ", "");
+  g("qpn", ""); g("qd", ""); g("qq", "1"); g("qc", ""); g("qv", ""); g("qpo", "");
+  $("qmsg").textContent = ""; $("att-msg").textContent = ""; $("cmt-in").value = "";
+
+  P = (w?.parts || []).map(normalizePart);
+  FW = (w?.forwards || []).map(f => ({ ...f }));
+  HIST = (w?.history || []).map(h => ({ ...h }));
+  ATT = (w?.attachments || []).map(a => ({ ...a }));
+
+  rParts(false);
+  renderAtts();
+  renderLog();
+  qaVis();
+  updateCostSummary();
+
+  $("sel").value = w ? `${w.code} – ${w.desc}` : "";
+  $("sel").dataset.k = w?.code || "";
+  $("sel").dataset.d = w?.desc || "";
+  $("sel").dataset.t = w?.type || "";
+
+  $("del").style.display = (w && isAdmin()) ? "" : "none";
+  $("wo-print").style.display = w ? "" : "none";
+  hits();
+  if (!$("dlg").open) $("dlg").showModal();
+}
+
+$("new").onclick = () => edit();
+$("x").onclick = () => $("dlg").close();
+$("x-top").onclick = () => $("dlg").close();
+$("wo-print").onclick = () => { if (cur) printWO(cur); };
+
+async function saveWO(keep) {
+  const veh = $("veh").value.trim();
+  if (!veh || !$("sel").dataset.k) { alert("Vehicle and a work plan code are required."); return false; }
+  if (live && (!user || userRole === "none")) { alert("Sign in with an authorized team account first."); return false; }
+
+  const now = nowIso();
+  const newStatus = $("st").value;
+  const newTech = $("tech").value.trim();
+  const o = {
+    vehicle: veh,
+    odometer: $("odo").value,
+    tech: newTech,
+    reportedBy: $("repby").value.trim(),
+    dueDate: $("due").value,
+    code: $("sel").dataset.k,
+    desc: $("sel").dataset.d,
+    type: $("sel").dataset.t,
+    system: $("sel").dataset.k.slice(0, 2),
+    priority: $("pri").value,
+    status: newStatus,
+    labor: $("lab").value,
+    laborRate: $("lrate").value,
+    cost: P.length ? ptotal().toFixed(2) : $("cost").value,
+    notes: $("nt").value,
+    parts: P.map(normalizePart),
+    forwards: FW,
+    attachments: ATT,
+    updatedAt: now
+  };
+
+  if (cur) {
+    // Conflict detection in live mode
+    if (live && cur.updatedAt) {
+      try {
+        const { F } = fb;
+        const remote = await F.getDoc(F.doc(db, "orgs", ORG_ID, "workOrders", String(cur.num)));
+        if (remote.exists() && remote.data().updatedAt && remote.data().updatedAt > cur.updatedAt) {
+          if (!confirm("Warning: Another user updated WO-" + cur.num + " since you opened it. Click OK to overwrite with your changes, or Cancel to close and reload.")) {
+            return false;
+          }
+        }
+      } catch (e) { /* proceed */ }
+    }
+    const changes = [];
+    if (cur.status !== o.status) changes.push(`Status: ${cur.status} → ${o.status}`);
+    if (cur.tech !== o.tech) changes.push(`Tech: ${cur.tech || "Unassigned"} → ${o.tech || "Unassigned"}`);
+    if (cur.priority !== o.priority) changes.push(`Priority: ${cur.priority} → ${o.priority}`);
+    if (changes.length) HIST.push({ at: now, by: actor(), text: changes.join("; ") });
+    o.history = HIST;
+    if (newStatus === "Completed" && !cur.completedAt) o.completedAt = now;
+    else if (newStatus !== "Completed") o.completedAt = "";
+    else o.completedAt = cur.completedAt;
+    Object.assign(cur, o);
+  } else {
+    const num = await nextWONum();
+    HIST.unshift({ at: now, by: actor(), text: `Created WO-${num} (${o.status})` });
+    Object.assign(o, {
+      num,
+      date: now.slice(0, 10),
+      createdAt: now,
+      completedAt: newStatus === "Completed" ? now : "",
+      history: HIST,
+      id: String(num)
+    });
+    cur = normalizeWO(o);
+    WO.unshift(cur);
+  }
+
+  await persistWO(cur);
+
+  // Auto-update vehicle's max odometer if profile exists and reading is higher
+  const vprof = FLEET.find(v => v.name === cur.vehicle);
+  if (vprof && (+cur.odometer || 0) > (+vprof.odometer || 0) && isAdmin()) {
+    vprof.odometer = cur.odometer;
+    await saveFleet();
+  }
+
+  if (!keep) $("dlg").close();
+  else {
+    $("dt").textContent = `Work Order WO-${cur.num}`;
+    $("wo-meta").textContent = `Created ${fmtTs(cur.createdAt)} · Updated ${fmtTs(cur.updatedAt)}`;
+    $("wo-print").style.display = "";
+    $("del").style.display = isAdmin() ? "" : "none";
+    renderLog();
+  }
+  draw();
+  return true;
+}
+
+$("save").onclick = () => saveWO(false);
+$("del").onclick = async () => {
+  if (!cur) return;
+  if (!isAdmin()) return alert("Admin access required to delete work orders.");
+  if (!confirm(`Delete WO-${cur.num}? This cannot be undone.`)) return;
+  if (live) {
+    const { F } = fb;
+    await F.deleteDoc(F.doc(db, "orgs", ORG_ID, "workOrders", String(cur.num)));
+  } else {
+    WO = WO.filter(w => w !== cur);
+    store.set("wo", JSON.stringify(WO));
+  }
+  $("dlg").close();
+  draw();
+};
+
+/* ====== PARTS TABLE & QUICK ADD ====== */
+function ptotal() { return P.reduce((a, p) => a + (+p.qty || 0) * (+p.cost || 0), 0); }
+function recalc(setCost) {
+  const s = ptotal();
+  $("ptot").textContent = P.length ? "Parts total: " + money(s) : "";
+  if (setCost) $("cost").value = P.length ? s.toFixed(2) : "0.00";
+  updateCostSummary();
+}
+function rParts(setCost) {
+  $("pbody").innerHTML = P.map((p, i) => `<tr>
+    <td><input data-i="${i}" data-k="pn" value="${ea(p.pn)}" placeholder="Part #"></td>
+    <td><input data-i="${i}" data-k="desc" value="${ea(p.desc)}" placeholder="Desc"></td>
+    <td><input data-i="${i}" data-k="qty" type="number" step="any" value="${ea(p.qty)}"></td>
+    <td><input data-i="${i}" data-k="cost" type="number" step="0.01" value="${ea(p.cost)}"></td>
+    <td><input data-i="${i}" data-k="vendor" value="${ea(p.vendor)}" placeholder="Vendor"></td>
+    <td><input data-i="${i}" data-k="po" value="${ea(p.po)}" placeholder="PO #"></td>
+    <td><select data-i="${i}" data-k="status">${PST.map(s => `<option ${s === p.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+    <td style="font-size:11px;color:var(--mu);white-space:nowrap">
+      ${p.orderedDate ? "O:" + ea(p.orderedDate) : ""} ${p.receivedDate ? "R:" + ea(p.receivedDate) : ""}
+    </td>
+    <td><button type="button" class="s x" data-x="${i}">✕</button></td>
+  </tr>`).join("") || '<tr><td colspan="9" class="muted" style="text-align:center;padding:8px">No parts added.</td></tr>';
+  recalc(setCost);
+}
+function qaVis() { $("qa").hidden = $("st").value === "Completed"; }
+$("st").onchange = qaVis;
+
+$("qadd").onclick = async () => {
+  const pn = $("qpn").value.trim(), d = $("qd").value.trim();
+  if (!pn && !d) return alert("Enter a part # or a description.");
+  P.push(normalizePart({
+    pn, desc: d, qty: $("qq").value || "1", cost: $("qc").value,
+    vendor: $("qv").value.trim(), po: $("qpo").value.trim(), status: "Needed",
+    added: fmtTs(nowIso())
+  }));
+  ["qpn","qd","qc","qv","qpo"].forEach(i => $(i).value = "");
+  $("qq").value = "1";
+  rParts(true);
+  $("qpn").focus();
+  if (cur) {
+    addLog(`Part added: ${pn || d}`);
+    const ok = await saveWO(true);
+    $("qmsg").textContent = ok ? `✓ Part added & saved (${P.length} total)` : "";
+  } else {
+    $("qmsg").textContent = "Part added — saved when you save the work order.";
+  }
+};
+$("padd").onclick = () => { P.push(normalizePart({ qty: "1", status: "Needed" })); rParts(true); };
+$("pbody").oninput = e => {
+  const t = e.target;
+  if (t.dataset.i == null) return;
+  const p = P[+t.dataset.i];
+  p[t.dataset.k] = t.value;
+  if (t.dataset.k === "status") {
+    if (t.value === "Ordered" && !p.orderedDate) p.orderedDate = today();
+    if (t.value === "Received" && !p.receivedDate) p.receivedDate = today();
+    rParts(true);
+    return;
+  }
+  recalc(true);
+};
+$("pbody").onchange = $("pbody").oninput;
+$("pbody").onclick = e => {
+  const x = e.target.dataset.x;
+  if (x == null) return;
+  P.splice(+x, 1);
+  rParts(true);
+};
+
+/* ====== ATTACHMENTS (Compressed local or Firebase Storage) ====== */
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read image."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Invalid image file."));
+      img.onload = () => {
+        const maxDim = 1200;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        c.toBlob(blob => {
+          const r2 = new FileReader();
+          r2.onload = () => resolve({ blob, dataUrl: r2.result });
+          r2.readAsDataURL(blob);
+        }, "image/jpeg", 0.72);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderAtts() {
+  $("att-list").innerHTML = ATT.map((a, i) => {
+    const src = a.url || a.dataUrl || "";
+    const isImg = String(a.type || "").startsWith("image/");
+    return `<div class="thumb">
+      ${isImg ? `<img src="${ea(src)}" data-view="${i}" alt="${ea(a.name)}">` : `<div class="pdf" data-view="${i}">📄</div>`}
+      <div class="cap" title="${ea(a.name)}">${ea(a.name)}</div>
+      <button type="button" data-rm="${i}" title="Remove">✕</button>
+    </div>`;
+  }).join("") || '<span class="muted">No attachments yet.</span>';
+
+  $("att-list").querySelectorAll("[data-view]").forEach(el => el.onclick = () => {
+    const a = ATT[+el.dataset.view];
+    const src = a.url || a.dataUrl || "";
+    if (!src) return;
+    if (String(a.type || "").startsWith("image/")) {
+      $("img-cap").textContent = a.name || "Photo";
+      $("img-full").src = src;
+      $("imgdlg").showModal();
+    } else {
+      window.open(src, "_blank", "noopener");
+    }
+  });
+  $("att-list").querySelectorAll("[data-rm]").forEach(el => el.onclick = async () => {
+    const idx = +el.dataset.rm;
+    const a = ATT[idx];
+    if (!confirm(`Remove attachment "${a.name}"?`)) return;
+    if (live && stg && a.path) {
+      try { await fb.St.deleteObject(fb.St.ref(stg, a.path)); } catch (e) {}
+    }
+    ATT.splice(idx, 1);
+    addLog(`Removed attachment: ${a.name}`);
+    renderAtts();
+  });
+}
+$("img-close").onclick = () => $("imgdlg").close();
+
+$("att-file").onchange = async e => {
+  const files = [...(e.target.files || [])];
+  if (!files.length) return;
+  $("att-msg").textContent = "Processing…";
+  try {
+    for (const file of files) {
+      const id = uid();
+      const isImg = file.type.startsWith("image/");
+      if (live && stg) {
+        let payload = file;
+        let type = file.type;
+        if (isImg) { const cmp = await compressImage(file); payload = cmp.blob; type = "image/jpeg"; }
+        const folder = cur ? String(cur.num) : "drafts-" + id;
+        const path = `orgs/${ORG_ID}/workOrders/${folder}/${id}-${file.name.replace(/[^\w.\-]/g, "_")}`;
+        const ref = fb.St.ref(stg, path);
+        await fb.St.uploadBytes(ref, payload, { contentType: type });
+        const url = await fb.St.getDownloadURL(ref);
+        ATT.push({ id, name: file.name, type, size: payload.size || file.size, url, path, addedAt: nowIso(), addedBy: actor() });
+      } else {
+        if (isImg) {
+          const cmp = await compressImage(file);
+          ATT.push({ id, name: file.name, type: "image/jpeg", size: cmp.blob.size, dataUrl: cmp.dataUrl, addedAt: nowIso(), addedBy: actor() });
+        } else {
+          if (file.size > 450 * 1024) {
+            alert(`"${file.name}" is larger than 450 KB for local browser storage. Enable Firebase Storage for larger PDFs.`);
+            continue;
+          }
+          const dataUrl = await new Promise((ok, no) => {
+            const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file);
+          });
+          ATT.push({ id, name: file.name, type: file.type, size: file.size, dataUrl, addedAt: nowIso(), addedBy: actor() });
+        }
+      }
+      addLog(`Attached: ${file.name}`);
+    }
+    renderAtts();
+    $("att-msg").textContent = `Added ${files.length} file(s). Save WO to persist.`;
+  } catch (err) {
+    $("att-msg").textContent = "";
+    showErr("Attachment failed: " + err.message);
+  }
+  e.target.value = "";
+};
+
+/* ====== FORWARD WORK ORDER (save BEFORE mailto:) ====== */
+function woText() {
+  const ty = $("ftype").value;
+  const num = cur ? cur.num : (Math.max(1000, ...WO.map(w => +w.num || 0)) + 1);
+  const hrs = $("fhrs").value;
+  const L = [
+    `WORK ORDER WO-${num}`,
+    `Vehicle: ${$("veh").value}`,
+    `Odometer/Hours: ${$("odo").value || "-"}`,
+    `Tech: ${$("tech").value || "Unassigned"}`,
+    `Work plan: ${$("sel").value}`,
+    `Priority: ${$("pri").value}`,
+    "",
+    `REQUEST: ${ty === "Parts" ? "Parts" : ty === "Time" ? "Additional maintenance time" : "Parts + additional maintenance time"}`
+  ];
+  if ($("fdate").value) L.push(`Needed by: ${$("fdate").value}`);
+  if (ty !== "Parts") L.push(`Additional maintenance time needed: ${hrs || "-"} hrs`);
+  if (ty !== "Time" && P.length) {
+    L.push("", "PARTS:");
+    P.forEach(p => L.push(`- ${p.pn || "(no part #)"} | ${p.desc || ""} | Qty ${p.qty || 1} | $${p.cost || "0"} ea | ${p.vendor ? p.vendor + " | " : ""}${p.po ? "PO " + p.po + " | " : ""}${p.status}`));
+    L.push(`Parts total: ${money(ptotal())}`);
+  }
+  if ($("fnote").value) L.push("", "Message: " + $("fnote").value);
+  if ($("nt").value) L.push("", "Work notes: " + $("nt").value);
+  return {
+    num,
+    subj: `WO-${num} – ${ty === "Parts" ? "Parts request" : ty === "Time" ? "Additional time request" : "Parts + time request"} – ${$("veh").value}`,
+    body: L.join("\n")
+  };
+}
+function flog() {
+  $("flog").innerHTML = FW.length
+    ? "Previously forwarded:<br>" + FW.map(f => `${ea(f.date)} → ${ea(f.to || "(copied)")} – ${ea(f.type)}${f.hrs ? " +" + ea(f.hrs) + "h" : ""}`).join("<br>")
+    : "";
+}
+$("fwd").onclick = () => {
+  if (!$("veh").value.trim() || !$("sel").dataset.k) return alert("Enter the vehicle and pick a work plan code first.");
+  $("fto").value = SETTINGS.defaultEmail || store.get("fto") || "";
+  $("fhrs").value = ""; $("fdate").value = ""; $("fnote").value = "";
+  $("ftype").value = P.length ? "Parts" : "Time";
+  flog();
+  $("fdlg").showModal();
+};
+$("fx").onclick = () => $("fdlg").close();
+$("fx-top").onclick = () => $("fdlg").close();
+
+async function logSave(to) {
+  const ty = $("ftype").value;
+  const label = ty === "Parts" ? "Parts" : ty === "Time" ? "Additional time" : "Parts + time";
+  FW.push({ date: fmtTs(nowIso()), to, type: label, hrs: $("fhrs").value, need: $("fdate").value, note: $("fnote").value });
+  addLog(`Forwarded (${label}) → ${to || "clipboard"}`);
+  if (ty !== "Time") $("st").value = "Waiting Parts";
+  $("fdlg").close();
+  return await saveWO(false);
+}
+
+async function copyText(txt, msg) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch (e) {
+    const a = document.createElement("textarea");
+    a.value = txt; document.body.appendChild(a); a.select();
+    try { document.execCommand("copy"); } catch (e2) {}
+    a.remove();
+  }
+  if (msg) alert(msg);
+}
+
+$("fsend").onclick = async () => {
+  const to = $("fto").value.trim();
+  if (!to) return alert("Enter an email address (or use Copy & Save).");
+  const m = woText();
+  store.set("fto", to);
+  const saved = await logSave(to);
+  if (!saved) return;
+  const a = document.createElement("a");
+  a.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(m.body)}`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+};
+
+$("fcopy").onclick = async () => {
+  const m = woText();
+  await copyText(m.subj + "\n\n" + m.body, "Copied. Paste it into your email or text message.");
+  await logSave($("fto").value.trim());
+};
+
+/* ====== PRINT HELPERS ====== */
+function triggerPrint(mode) {
+  document.body.dataset.print = mode;
+  window.print();
+}
+window.addEventListener("afterprint", () => { delete document.body.dataset.print; });
+
+function printWO(w) {
+  const v = FLEET.find(x => x.name === w.vehicle);
+  const pc = woPartsCost(w), lc = woLaborCost(w), tc = pc + lc, lr = woLaborRate(w);
+  $("print-wo").innerHTML = `
+    <div class="pw-head">
+      <div>
+        <h2>${ea(SETTINGS.shopName || "Work Order")}</h2>
+        <div>Work Order Sheet</div>
+      </div>
+      <div style="text-align:right">
+        <b style="font-size:20px">WO-${ea(w.num)}</b><br>
+        <span>Status: <b>${ea(w.status)}</b> · Priority: <b>${ea(w.priority)}</b></span>
+      </div>
+    </div>
+    <div class="pw-grid">
+      <div class="pw-cell"><small>Vehicle / Unit</small><b>${ea(w.vehicle)}</b>${v?.plate ? " (" + ea(v.plate) + ")" : ""}</div>
+      <div class="pw-cell"><small>VIN / Serial #</small>${ea(v?.vin || "—")}</div>
+      <div class="pw-cell"><small>Odometer / Hours</small>${ea(w.odometer || "—")}</div>
+      <div class="pw-cell"><small>Assigned Tech</small>${ea(w.tech || "Unassigned")}</div>
+      <div class="pw-cell"><small>Reported By</small>${ea(w.reportedBy || "—")}</div>
+      <div class="pw-cell"><small>Created / Due / Completed</small>${ea(w.date)} / ${ea(w.dueDate || "—")} / ${ea(w.completedAt ? w.completedAt.slice(0, 10) : "—")}</div>
+    </div>
+    <div class="pw-box">
+      <h4>Work Plan</h4>
+      <b>${ea(w.code)}</b> [${ea(w.type || "—")}] — ${ea(w.desc)}
+    </div>
+    <div class="pw-box">
+      <h4>Work / Complaint Notes</h4>
+      <div style="white-space:pre-wrap;min-height:42px">${ea(w.notes || "")}</div>
+    </div>
+    <div class="pw-box">
+      <h4>Parts Used / Requested</h4>
+      <table>
+        <thead><tr><th>Part #</th><th>Description</th><th>Qty</th><th>Unit $</th><th>Ext $</th><th>Vendor</th><th>PO #</th><th>Status</th></tr></thead>
+        <tbody>${(w.parts && w.parts.length) ? w.parts.map(p => `<tr>
+          <td>${ea(p.pn)}</td><td>${ea(p.desc)}</td><td>${ea(p.qty)}</td><td>${money(p.cost)}</td>
+          <td>${money((+p.qty || 0) * (+p.cost || 0))}</td><td>${ea(p.vendor)}</td><td>${ea(p.po)}</td><td>${ea(p.status)}</td>
+        </tr>`).join("") : '<tr><td colspan="8">No itemized parts.</td></tr>'}</tbody>
+      </table>
+    </div>
+    <div class="pw-grid">
+      <div class="pw-cell"><small>Parts / Misc Cost</small><b>${money(pc)}</b></div>
+      <div class="pw-cell"><small>Labor (${(+w.labor || 0).toFixed(1)} hrs × ${money(lr)}/hr)</small><b>${money(lc)}</b></div>
+      <div class="pw-cell"><small>Total Work Order Cost</small><b>${money(tc)}</b></div>
+    </div>
+    ${(w.history && w.history.length) ? `<div class="pw-box"><h4>Activity Log</h4>${w.history.map(h => `<div>${ea(fmtTs(h.at))} — <b>${ea(h.by || "")}</b>: ${ea(h.text)}</div>`).join("")}</div>` : ""}
+    <div class="pw-sign">
+      <div class="pw-line">Technician Signature / Date</div>
+      <div class="pw-line">Supervisor Approval / Date</div>
+    </div>
+  `;
+  triggerPrint("wo");
+}
+
+/* ====== ADMIN NAVIGATION & PIN GATE ====== */
+function switchTab(t) {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x.dataset.t === t));
+  ["rep","parts","veh","set","dat"].forEach(k => $("t-" + k).hidden = k !== t);
+  if (t === "rep") report();
+  if (t === "parts") renderPartsQueue();
+  if (t === "veh") renderVehicles();
+  if (t === "set") { syncSettingsUI(); renderTechs(); renderMembers(); }
+  if (t === "dat") { $("code-count").textContent = CODES.length; updateBackupBanner(); }
+}
+
+function view(v) {
+  if (v === "a" && !live && SETTINGS.adminPinHash && !adminUnlocked) {
+    $("pin-in").value = ""; $("pin-err").textContent = "";
+    $("pindlg").showModal();
+    setTimeout(() => $("pin-in").focus(), 40);
+    return;
+  }
+  if (v === "a" && live && userRole !== "admin") {
+    alert("Admin access requires the admin role in Firebase.");
+    return;
+  }
+  $("v-dash").hidden = v !== "d";
+  $("v-admin").hidden = v !== "a";
+  $("nd").classList.toggle("on", v === "d");
+  $("na").classList.toggle("on", v === "a");
+  if (v === "a") {
+    const curTab = document.querySelector(".tabs button.on")?.dataset.t || "rep";
+    switchTab(curTab);
+  }
+  location.hash = v === "a" ? "admin" : "";
+}
+
+$("nd").onclick = () => view("d");
+$("na").onclick = () => view("a");
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => switchTab(b.dataset.t));
+
+$("pinx").onclick = $("pin-cancel").onclick = () => $("pindlg").close();
+$("pin-go").onclick = async () => {
+  const h = await hashPin($("pin-in").value);
+  if (h === SETTINGS.adminPinHash) {
+    adminUnlocked = true;
+    $("pindlg").close();
+    view("a");
+  } else {
+    $("pin-err").textContent = "Incorrect PIN.";
+  }
+};
+$("pin-in").onkeydown = e => { if (e.key === "Enter") $("pin-go").click(); };
+
+/* ====== ADMIN: REPORTS ====== */
+function reportRows() {
+  const f = $("rf").value, t = $("rt").value, v = $("rv").value, s = $("rs").value, st = $("rst").value, te = $("rtech").value;
+  return WO.filter(w =>
+    (!f || w.date >= f) && (!t || w.date <= t) && (!v || w.vehicle === v) &&
+    (!s || (w.code || "").slice(0, 2) === s) && (!st || w.status === st) && (!te || w.tech === te)
+  );
+}
+function grp(a, fn) {
+  const m = {};
+  a.forEach(w => {
+    const k = fn(w);
+    const o = m[k] || (m[k] = { n: 0, lab: 0, labC: 0, partC: 0, tot: 0 });
+    o.n++;
+    o.lab += +w.labor || 0;
+    const lc = woLaborCost(w), pc = woPartsCost(w);
+    o.labC += lc; o.partC += pc; o.tot += lc + pc;
+  });
+  return Object.entries(m);
+}
+function tbl(title, g, sortByKey) {
+  g = g.sort((a, b) => sortByKey ? a[0].localeCompare(b[0]) : b[1].n - a[1].n);
+  const mx = Math.max(1, ...g.map(x => x[1].n));
+  return `<div class="panel"><h3>${ea(title)}</h3><div class="wrap"><table>
+    <thead><tr><th></th><th>WOs</th><th style="width:18%"></th><th>Hrs</th><th>Labor $</th><th>Parts $</th><th>Total</th></tr></thead>
+    <tbody>${g.map(([k, o]) => `<tr>
+      <td>${ea(k)}</td><td>${o.n}</td><td><div class="mb" style="width:${o.n / mx * 100}%"></div></td>
+      <td>${o.lab.toFixed(1)}</td><td>${money(o.labC)}</td><td>${money(o.partC)}</td><td><b>${money(o.tot)}</b></td>
+    </tr>`).join("") || '<tr><td colspan="7" class="muted">No data</td></tr>'}</tbody>
+  </table></div></div>`;
+}
+function report() {
+  const a = reportRows();
+  const labHrs = a.reduce((s, w) => s + (+w.labor || 0), 0);
+  const labCost = a.reduce((s, w) => s + woLaborCost(w), 0);
+  const partCost = a.reduce((s, w) => s + woPartsCost(w), 0);
+  const totCost = labCost + partCost;
+  const done = a.filter(w => w.status === "Completed");
+  const overdue = a.filter(isOverdue).length;
+  const turns = done.map(w => daysBetween(w.createdAt, w.completedAt)).filter(x => x !== null);
+  const avgTurn = turns.length ? (turns.reduce((s, x) => s + x, 0) / turns.length).toFixed(1) + "d" : "—";
+  const card = (b, s) => `<div class="stat" style="cursor:default"><b>${ea(b)}</b><span>${ea(s)}</span></div>`;
+
+  $("rsum").innerHTML =
+    card(a.length, "Work Orders") + card(done.length, "Completed") + card(avgTurn, "Avg Turnaround") +
+    card(overdue, "Overdue") + card(labHrs.toFixed(1), "Labor Hrs") +
+    card(money(labCost), "Labor $") + card(money(partCost), "Parts $") +
+    card(money(totCost), "Total Cost") + card(a.length ? money(totCost / a.length) : "$0.00", "Avg / WO");
+
+  $("rout").innerHTML =
+    tbl("By Status", grp(a, w => w.status)) +
+    tbl("By Priority", grp(a, w => w.priority)) +
+    tbl("By Technician", grp(a, w => w.tech || "Unassigned")) +
+    tbl("By Vehicle", grp(a, w => w.vehicle)) +
+    tbl("By System", grp(a, w => { const k = (w.code || "").slice(0, 2); return k + " – " + (SYS[k] || ""); }), true) +
+    tbl("By Month", grp(a, w => (w.date || "").slice(0, 7)), true) +
+    tbl("By Work Plan Type", grp(a, w => w.type || "—")) +
+    tbl("Top 10 Work Plan Codes", grp(a, w => w.code + " " + w.desc).sort((x, y) => y[1].n - x[1].n).slice(0, 10));
+}
+["rf","rt","rv","rs","rst","rtech"].forEach(i => $(i).onchange = report);
+
+async function dl(name, text, type) {
+  try {
+    const d = window.claude && await claude.use("downloads");
+    if (d) { await d.save({ filename: name, data: new Blob([text], { type }) }); return; }
+  } catch (e) { if (e && e.code === "declined") return; }
+  const u = URL.createObjectURL(new Blob([text], { type }));
+  const e = document.createElement("a");
+  e.href = u; e.download = name; e.click();
+  setTimeout(() => URL.revokeObjectURL(u), 800);
+}
+const esc = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+
+$("rcsv").onclick = () => {
+  const h = ["WO","Date","DueDate","CompletedAt","Vehicle","Odometer","Tech","ReportedBy","System","Code","Description","Type","Priority","Status","LaborHrs","LaborRate","LaborCost","PartsCost","TotalCost","PartsCount","Notes"];
+  const lines = [h.map(esc).join(",")];
+  reportRows().forEach(w => {
+    const lc = woLaborCost(w), pc = woPartsCost(w);
+    lines.push([
+      w.num, w.date, w.dueDate, w.completedAt ? w.completedAt.slice(0, 10) : "",
+      w.vehicle, w.odometer, w.tech, w.reportedBy, (w.code || "").slice(0, 2),
+      w.code, w.desc, w.type, w.priority, w.status, w.labor, woLaborRate(w).toFixed(2),
+      lc.toFixed(2), pc.toFixed(2), (lc + pc).toFixed(2), (w.parts || []).length, w.notes
+    ].map(esc).join(","));
+  });
+  dl("work-orders-report.csv", lines.join("\n"), "text/csv");
+};
+$("rprint").onclick = () => triggerPrint("report");
+
+/* ====== ADMIN: CROSS-WO PARTS QUEUE ====== */
+function queueItems() {
+  const filt = $("pqs").value;
+  const q = $("pqq").value.trim().toLowerCase();
+  const out = [];
+  WO.forEach(w => {
+    (w.parts || []).forEach((p, idx) => {
+      if (filt === "open" && p.status === "Received") return;
+      if (filt && filt !== "open" && p.status !== filt) return;
+      if (q) {
+        const hay = `${w.num} ${w.vehicle} ${p.pn} ${p.desc} ${p.vendor} ${p.po}`.toLowerCase();
+        if (!hay.includes(q)) return;
+      }
+      out.push({ w, p, idx });
+    });
+  });
+  return out;
+}
+function renderPartsQueue() {
+  const items = queueItems();
+  const needed = items.filter(x => x.p.status === "Needed").length;
+  const ordered = items.filter(x => x.p.status === "Ordered").length;
+  const totalVal = items.reduce((s, x) => s + (+x.p.qty || 0) * (+x.p.cost || 0), 0);
+  $("pqsum").innerHTML =
+    `<div class="stat" style="cursor:default"><b>${items.length}</b><span>Lines</span></div>` +
+    `<div class="stat s-wait" style="cursor:default"><b>${needed}</b><span>Needed</span></div>` +
+    `<div class="stat s-open" style="cursor:default"><b>${ordered}</b><span>Ordered</span></div>` +
+    `<div class="stat" style="cursor:default"><b>${money(totalVal)}</b><span>Est. Value</span></div>`;
+
+  $("pqrows").innerHTML = items.map((x, k) => `<tr>
+    <td><button class="s" data-wo="${ea(x.w.id)}">WO-${ea(x.w.num)}</button></td>
+    <td>${ea(x.w.vehicle)}</td>
+    <td><code>${ea(x.p.pn || "—")}</code></td>
+    <td>${ea(x.p.desc)}</td>
+    <td>${ea(x.p.qty)}</td>
+    <td>${money(x.p.cost)}</td>
+    <td>${money((+x.p.qty || 0) * (+x.p.cost || 0))}</td>
+    <td><input data-q="${k}" data-f="vendor" value="${ea(x.p.vendor)}" style="width:105px;padding:4px 6px"></td>
+    <td><input data-q="${k}" data-f="po" value="${ea(x.p.po)}" style="width:88px;padding:4px 6px"></td>
+    <td><select data-q="${k}" data-f="status" style="padding:4px 6px">${PST.map(s => `<option ${s === x.p.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+    <td class="muted">${ea(x.p.orderedDate || "—")}</td>
+    <td class="muted">${ea(x.p.receivedDate || "—")}</td>
+    <td><button class="s p" data-save="${k}">Save</button></td>
+  </tr>`).join("") || '<tr><td colspan="13" class="muted" style="text-align:center;padding:16px">No parts match this filter.</td></tr>';
+
+  $("pqrows").querySelectorAll("button[data-wo]").forEach(b => b.onclick = () => edit(WO.find(w => w.id === b.dataset.wo)));
+  $("pqrows").querySelectorAll("button[data-save]").forEach(b => b.onclick = async () => {
+    const k = +b.dataset.save;
+    const item = items[k];
+    if (!item) return;
+    const row = b.closest("tr");
+    const vendor = row.querySelector('[data-f="vendor"]').value.trim();
+    const po = row.querySelector('[data-f="po"]').value.trim();
+    const st = row.querySelector('[data-f="status"]').value;
+    const p = item.w.parts[item.idx];
+    p.vendor = vendor; p.po = po; p.status = st;
+    if (st === "Ordered" && !p.orderedDate) p.orderedDate = today();
+    if (st === "Received" && !p.receivedDate) p.receivedDate = today();
+    item.w.updatedAt = nowIso();
+    item.w.history = item.w.history || [];
+    item.w.history.push({ at: nowIso(), by: actor(), text: `Part ${p.pn || p.desc} → ${st}${po ? " (PO " + po + ")" : ""}` });
+    await persistWO(item.w);
+    renderPartsQueue();
+  });
+}
+$("pqs").onchange = renderPartsQueue;
+$("pqq").oninput = renderPartsQueue;
+$("pqcsv").onclick = () => {
+  const h = ["WO","Vehicle","Part#","Description","Qty","Unit$","Ext$","Vendor","PO#","Status","Ordered","Received"];
+  const lines = [h.map(esc).join(",")];
+  queueItems().forEach(({ w, p }) => {
+    lines.push([w.num, w.vehicle, p.pn, p.desc, p.qty, p.cost, ((+p.qty || 0) * (+p.cost || 0)).toFixed(2), p.vendor, p.po, p.status, p.orderedDate, p.receivedDate].map(esc).join(","));
+  });
+  dl("parts-queue.csv", lines.join("\n"), "text/csv");
+};
+$("pqprint").onclick = () => triggerPrint("parts");
+
+/* ====== ADMIN: VEHICLES & PM SCHEDULES ====== */
+function renderVehicles() {
+  const names = allVehNames();
+  $("vlist").innerHTML = names.map(name => {
+    const prof = FLEET.find(v => v.name === name);
+    const wos = WO.filter(w => w.vehicle === name);
+    const open = wos.filter(w => w.status !== "Completed").length;
+    const tot = wos.reduce((s, w) => s + woTotalCost(w), 0);
+    const odo = getVehicleMaxOdo(name);
+    const pms = prof?.pms || [];
+    const dueCnt = pms.filter(pm => pmStatus(pm, odo).state === "due").length;
+    const soonCnt = pms.filter(pm => pmStatus(pm, odo).state === "soon").length;
+    const st = prof?.status || "Active";
+    const stCls = st === "Down / OOS" ? "High" : (st === "In Shop" ? "WaitingParts" : (st === "Retired" ? "Completed" : "InProgress"));
+    return `<div class="vcard" data-vn="${ea(name)}">
+      <h4><span>${ea(name)}</span><span class="tag ${stCls}">${ea(st)}</span></h4>
+      <div class="muted">${ea([prof?.year, prof?.make, prof?.model].filter(Boolean).join(" ") || "No model info")}${prof?.plate ? " · #" + ea(prof.plate) : ""}</div>
+      ${prof?.vin ? `<div class="muted">VIN: <code>${ea(prof.vin)}</code></div>` : ""}
+      <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px">
+        <span><b>${wos.length}</b> WOs (${open} open)</span>
+        <span>Odo: <b>${odo || "—"}</b></span>
+        <span>Spend: <b>${money(tot)}</b></span>
+      </div>
+      <div style="margin-top:6px" class="badge-list">
+        ${dueCnt ? `<span class="tag High">${dueCnt} PM Overdue</span>` : ""}
+        ${soonCnt ? `<span class="tag WaitingParts">${soonCnt} PM Soon</span>` : ""}
+        ${!dueCnt && !soonCnt && pms.length ? `<span class="tag InProgress">${pms.length} PM OK</span>` : ""}
+      </div>
+    </div>`;
+  }).join("") || '<div class="muted">No vehicles yet. Add one above or create a work order.</div>';
+
+  $("vlist").querySelectorAll(".vcard").forEach(c => c.onclick = () => openVehicle(c.dataset.vn));
+}
+
+$("addv").onclick = async () => {
+  const name = $("nv").value.trim();
+  if (!name) return alert("Enter a vehicle / unit name.");
+  if (FLEET.some(v => v.name.toLowerCase() === name.toLowerCase())) return alert("That vehicle already exists.");
+  FLEET.push(normalizeVehicle({
+    name,
+    vin: $("nv-vin").value.trim(),
+    plate: $("nv-plate").value.trim(),
+    model: $("nv-ymm").value.trim()
+  }));
+  ["nv","nv-vin","nv-plate","nv-ymm"].forEach(i => $(i).value = "");
+  await saveFleet();
+};
+
+function openVehicle(name) {
+  curVehName = name;
+  let prof = FLEET.find(v => v.name === name);
+  const wos = WO.filter(w => w.vehicle === name).sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.num - a.num);
+  $("vd-title").textContent = "🚚 " + name;
+  $("vp-name").value = prof?.name || name;
+  $("vp-plate").value = prof?.plate || "";
+  $("vp-status").value = prof?.status || "Active";
+  $("vp-year").value = prof?.year || "";
+  $("vp-make").value = prof?.make || "";
+  $("vp-model").value = prof?.model || "";
+  $("vp-vin").value = prof?.vin || "";
+  $("vp-odo").value = prof?.odometer || getVehicleMaxOdo(name) || "";
+  $("vp-notes").value = prof?.notes || "";
+  $("vp-msg").textContent = "";
+  $("vp-del").style.display = prof ? "" : "none";
+
+  const totLab = wos.reduce((s, w) => s + woLaborCost(w), 0);
+  const totPart = wos.reduce((s, w) => s + woPartsCost(w), 0);
+  $("vp-stats").innerHTML =
+    `<div class="stat" style="cursor:default"><b>${wos.length}</b><span>Work Orders</span></div>` +
+    `<div class="stat" style="cursor:default"><b>${money(totLab)}</b><span>Labor $</span></div>` +
+    `<div class="stat" style="cursor:default"><b>${money(totPart)}</b><span>Parts $</span></div>` +
+    `<div class="stat" style="cursor:default"><b>${money(totLab + totPart)}</b><span>Lifetime Cost</span></div>`;
+
+  renderVehiclePMs(prof);
+
+  $("vp-hist").innerHTML = wos.map(w => `<tr>
+    <td><b>WO-${ea(w.num)}</b></td><td>${ea(w.date)}</td><td><code>${ea(w.code)}</code></td><td>${ea(w.desc)}</td>
+    <td>${ea(w.odometer || "—")}</td><td><span class="tag ${statusCls(w.status)}">${ea(w.status)}</span></td>
+    <td>${money(woLaborCost(w))}</td><td>${money(woPartsCost(w))}</td><td><b>${money(woTotalCost(w))}</b></td>
+    <td><button class="s" data-oh="${ea(w.id)}">Open</button></td>
+  </tr>`).join("") || '<tr><td colspan="10" class="muted">No service history yet.</td></tr>';
+  $("vp-hist").querySelectorAll("button[data-oh]").forEach(b => b.onclick = () => {
+    $("vdlg").close();
+    edit(WO.find(w => w.id === b.dataset.oh));
+  });
+
+  if (!$("vdlg").open) $("vdlg").showModal();
+}
+
+function renderVehiclePMs(prof) {
+  const odo = getVehicleMaxOdo(curVehName);
+  const pms = prof?.pms || [];
+  $("vp-pms").innerHTML = pms.map((pm, i) => {
+    const s = pmStatus(pm, odo);
+    return `<tr>
+      <td><b>${ea(pm.name)}</b></td><td>${ea(pm.intervalMi || "—")}</td><td>${ea(pm.intervalDays || "—")}</td>
+      <td>${ea(pm.lastMi || "—")}</td><td>${ea(pm.lastDate || "—")}</td>
+      <td><span class="pm-${s.state}">${s.state === "due" ? "⚠ " : s.state === "soon" ? "● " : "✓ "}${ea(s.text)}</span></td>
+      <td><div class="row-btns">
+        <button type="button" class="s" data-pmdone="${i}" title="Mark completed today">Mark Done</button>
+        <button type="button" class="s d" data-pmdel="${i}">✕</button>
+      </div></td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="7" class="muted">No PM schedules configured for this vehicle.</td></tr>';
+
+  $("vp-pms").querySelectorAll("[data-pmdone]").forEach(b => b.onclick = async () => {
+    if (!prof) return;
+    const pm = prof.pms[+b.dataset.pmdone];
+    pm.lastDate = today();
+    pm.lastMi = String(getVehicleMaxOdo(curVehName));
+    await saveFleet();
+    renderVehiclePMs(prof);
+  });
+  $("vp-pms").querySelectorAll("[data-pmdel]").forEach(b => b.onclick = async () => {
+    if (!prof) return;
+    prof.pms.splice(+b.dataset.pmdel, 1);
+    await saveFleet();
+    renderVehiclePMs(prof);
+  });
+}
+
+$("vd-close").onclick = () => $("vdlg").close();
+$("vd-new-wo").onclick = () => { $("vdlg").close(); edit(null, curVehName); };
+
+$("vp-save").onclick = async () => {
+  const newName = $("vp-name").value.trim();
+  if (!newName) return alert("Unit name is required.");
+  let prof = FLEET.find(v => v.name === curVehName);
+  const data = {
+    name: newName, plate: $("vp-plate").value.trim(), status: $("vp-status").value,
+    year: $("vp-year").value.trim(), make: $("vp-make").value.trim(), model: $("vp-model").value.trim(),
+    vin: $("vp-vin").value.trim(), odometer: $("vp-odo").value, notes: $("vp-notes").value.trim()
+  };
+  if (prof) Object.assign(prof, data);
+  else { prof = normalizeVehicle(data); FLEET.push(prof); }
+  curVehName = newName;
+  await saveFleet();
+  $("vp-msg").textContent = "✓ Profile saved.";
+  $("vp-del").style.display = "";
+  renderVehiclePMs(prof);
+};
+
+$("vp-del").onclick = async () => {
+  if (!confirm(`Remove "${curVehName}" from the Fleet list? (Existing work orders remain intact.)`)) return;
+  FLEET = FLEET.filter(v => v.name !== curVehName);
+  await saveFleet();
+  $("vdlg").close();
+};
+
+$("pm-add").onclick = async () => {
+  const name = $("pm-name").value.trim();
+  if (!name) return alert("Enter a PM service name.");
+  let prof = FLEET.find(v => v.name === curVehName);
+  if (!prof) { prof = normalizeVehicle({ name: curVehName, odometer: $("vp-odo").value }); FLEET.push(prof); }
+  prof.pms.push({
+    id: uid(), name,
+    intervalMi: $("pm-imi").value,
+    intervalDays: $("pm-idays").value,
+    lastMi: $("pm-lmi").value || String(getVehicleMaxOdo(curVehName)),
+    lastDate: $("pm-ldate").value || today()
+  });
+  ["pm-name","pm-imi","pm-idays","pm-lmi","pm-ldate"].forEach(i => $(i).value = "");
+  await saveFleet();
+  renderVehiclePMs(prof);
+};
+
+/* ====== ADMIN: SETTINGS, TECHS, PIN, MEMBERS ====== */
+function syncSettingsUI() {
+  $("s-name").value = SETTINGS.shopName || "";
+  $("s-rate").value = SETTINGS.laborRate || 0;
+  $("s-bdays").value = SETTINGS.backupDays || 14;
+  $("s-fto").value = SETTINGS.defaultEmail || "";
+}
+$("s-save").onclick = async () => {
+  SETTINGS.shopName = $("s-name").value.trim() || "Work Order Dashboard";
+  SETTINGS.laborRate = +$("s-rate").value || 0;
+  SETTINGS.backupDays = Math.max(1, +$("s-bdays").value || 14);
+  SETTINGS.defaultEmail = $("s-fto").value.trim();
+  await saveSettings();
+  $("s-msg").textContent = "✓ Saved";
+  setTimeout(() => { $("s-msg").textContent = ""; }, 2000);
+};
+
+function renderTechs() {
+  const list = SETTINGS.techs || [];
+  $("techlist").innerHTML = list.map(t => `<span class="chip">${ea(t)}<button class="s d" data-rt="${ea(t)}" style="padding:1px 6px">✕</button></span>`).join("") || '<span class="muted">No technicians added yet.</span>';
+  $("techlist").querySelectorAll("[data-rt]").forEach(b => b.onclick = async () => {
+    SETTINGS.techs = (SETTINGS.techs || []).filter(x => x !== b.dataset.rt);
+    await saveSettings();
+    renderTechs();
+  });
+}
+$("addtech").onclick = async () => {
+  const t = $("ntech").value.trim();
+  if (!t) return;
+  SETTINGS.techs = SETTINGS.techs || [];
+  if (!SETTINGS.techs.includes(t)) SETTINGS.techs.push(t);
+  $("ntech").value = "";
+  await saveSettings();
+  renderTechs();
+};
+
+$("pin-set").onclick = async () => {
+  const a = $("pin-new").value, b = $("pin-conf").value;
+  if (a.length < 4) return $("pin-msg").textContent = "PIN must be at least 4 characters.";
+  if (a !== b) return $("pin-msg").textContent = "PINs do not match.";
+  SETTINGS.adminPinHash = await hashPin(a);
+  adminUnlocked = true;
+  await saveSettings();
+  $("pin-new").value = ""; $("pin-conf").value = "";
+  $("pin-msg").textContent = "✓ Admin PIN updated.";
+};
+$("pin-clear").onclick = async () => {
+  if (!confirm("Remove the local Admin PIN?")) return;
+  SETTINGS.adminPinHash = "";
+  adminUnlocked = true;
+  await saveSettings();
+  $("pin-msg").textContent = "Admin PIN removed.";
+};
+$("pin-lock").onclick = () => {
+  if (!SETTINGS.adminPinHash) return $("pin-msg").textContent = "Set a PIN first.";
+  adminUnlocked = false;
+  view("d");
+};
+
+function renderMembers() {
+  if (!live) return;
+  $("mlist").innerHTML = MEMBERS.map(m =>
+    `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:12.5px">
+      <span><b>${ea(m.name || m.email || m.uid)}</b> <span class="tag ${m.role === "admin" ? "InProgress" : "Open"}">${ea(m.role)}</span><br><code style="font-size:11px">${ea(m.uid)}</code></span>
+      ${m.uid !== user?.uid ? `<button class="s d" data-dm="${ea(m.uid)}">Remove</button>` : '<span class="muted">(you)</span>'}
+    </div>`
+  ).join("") || '<span class="muted">No members loaded.</span>';
+  $("mlist").querySelectorAll("[data-dm]").forEach(b => b.onclick = async () => {
+    if (!confirm("Remove this member's access?")) return;
+    await fb.F.deleteDoc(fb.F.doc(db, "orgs", ORG_ID, "members", b.dataset.dm));
+  });
+}
+$("m-add").onclick = async () => {
+  if (!live || userRole !== "admin") return;
+  const id = $("m-uid").value.trim();
+  if (!id) return alert("UID is required.");
+  await fb.F.setDoc(fb.F.doc(db, "orgs", ORG_ID, "members", id), {
+    role: $("m-role").value,
+    name: $("m-name").value.trim(),
+    email: $("m-email").value.trim()
+  });
+  ["m-uid","m-name","m-email"].forEach(i => $(i).value = "");
+};
+
+/* ====== ADMIN: DATA BACKUP / IMPORT / EMBEDDED CODES ====== */
+$("exj").onclick = () => {
+  const exported = nowIso();
+  const payload = { version: 2, exported, settings: SETTINGS, fleet: FLEET, workOrders: WO };
+  dl(`work-orders-backup-${exported.slice(0, 10)}.json`, JSON.stringify(payload, null, 2), "application/json");
+  store.set("lastBackup", exported);
+  updateBackupBanner();
+  $("dmsg").textContent = `Exported ${WO.length} work orders and ${FLEET.length} vehicles.`;
+};
+
+$("imb").onclick = () => $("imf").click();
+$("imf").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const d = JSON.parse(await file.text());
+    const list = (d.workOrders || []).map(normalizeWO);
+    const mode = $("im-mode").value;
+    if (live && (!user || userRole !== "admin")) return alert("Admin access required.");
+    if (mode === "replace" && !confirm(`Replace ALL existing work orders with ${list.length} from backup?`)) { e.target.value = ""; return; }
+
+    if (live) {
+      const { F } = fb;
+      if (mode === "replace") {
+        for (const w of WO) await F.deleteDoc(F.doc(db, "orgs", ORG_ID, "workOrders", String(w.num)));
+      }
+      for (const w of list) {
+        const { id, ...x } = w;
+        await F.setDoc(F.doc(db, "orgs", ORG_ID, "workOrders", String(w.num)), x);
+      }
+      const nextNum = Math.max(1000, ...list.map(w => +w.num || 0), ...WO.map(w => +w.num || 0)) + 1;
+      await F.setDoc(F.doc(db, "orgs", ORG_ID, "counters", "wo"), { nextNum }, { merge: true });
+    } else {
+      if (mode === "replace") WO = list;
+      else list.forEach(w => { const i = WO.findIndex(o => o.num === w.num); i < 0 ? WO.push(w) : WO[i] = w; });
+      store.set("wo", JSON.stringify(WO));
+    }
+
+    if (Array.isArray(d.fleet)) {
+      const incoming = normalizeFleet(d.fleet);
+      if (mode === "replace") FLEET = incoming;
+      else incoming.forEach(v => { if (!FLEET.some(x => x.name === v.name)) FLEET.push(v); });
+      await saveFleet();
+    }
+    if (d.settings && typeof d.settings === "object") {
+      SETTINGS = { ...DEFAULT_SETTINGS, ...SETTINGS, ...d.settings };
+      await saveSettings();
+    }
+    draw();
+    $("dmsg").textContent = `Imported ${list.length} work orders (${mode}).`;
+  } catch (err) {
+    $("dmsg").textContent = "Import failed: " + err.message;
+  }
+  e.target.value = "";
+};
+
+$("clr").onclick = async () => {
+  if (!isAdmin()) return alert("Admin access required.");
+  if (!confirm("Delete ALL work orders? This cannot be undone.")) return;
+  if (!confirm("Really delete EVERYTHING? Consider exporting a JSON backup first.")) return;
+  if (live) {
+    const { F } = fb;
+    for (const w of WO) await F.deleteDoc(F.doc(db, "orgs", ORG_ID, "workOrders", String(w.num)));
+  } else {
+    WO = [];
+    store.set("wo", "[]");
+    draw();
+  }
+  $("dmsg").textContent = "All work orders deleted.";
+};
+
+/* ====== WORK PLAN CODE LOADER (native CSV + SheetJS XLSX) ====== */
+function parseCSV(text) {
+  const rows = []; let row = [], val = "", inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"' && text[i + 1] === '"') { val += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else val += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ",") { row.push(val); val = ""; }
+      else if (ch === "\r" && text[i + 1] === "\n") { row.push(val); rows.push(row); row = []; val = ""; i++; }
+      else if (ch === "\n" || ch === "\r") { row.push(val); rows.push(row); row = []; val = ""; }
+      else val += ch;
+    }
+  }
+  if (val.length || row.length) { row.push(val); rows.push(row); }
+  return rows;
+}
+
+async function importCodesFile(f) {
+  if (!f) return;
+  try {
+    let rawRows = [];
+    if (f.name.toLowerCase().endsWith(".csv")) {
+      rawRows = parseCSV(await f.text()).slice(1);
+    } else {
+      if (!window.XLSX) {
+        await new Promise((ok, no) => {
+          const s = document.createElement("script");
+          s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+          s.onload = ok;
+          s.onerror = () => no(new Error("Could not load spreadsheet reader (internet required for .xlsx — or save as .csv to load offline)"));
+          document.head.appendChild(s);
+        });
+      }
+      const wb = XLSX.read(await f.arrayBuffer());
+      rawRows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 }).slice(1);
+    }
+    const r = rawRows
+      .filter(x => x && x[1])
+      .map(x => [
+        String(x[0] || "").trim(),
+        String(x[1]).trim(),
+        String(x[2] || "").trim(),
+        String(x[3] || "").replace(/\s+/g, " ").trim()
+      ]);
+    if (!r.length) throw new Error("No rows found — expected columns: Type, Plan ID, Plan Name, Plan Desc");
+    CODES.length = 0;
+    r.forEach(x => CODES.push(x));
+    const saved = store.set("codes", JSON.stringify(r));
+    chkCodes();
+    $("code-count").textContent = r.length;
+    const msg = `${r.length} codes loaded.` + (saved ? "" : " (Storage full — click Download index.html (with codes) to bake them in.)");
+    $("cmsg").textContent = msg;
+    alert(msg);
+  } catch (err) {
+    showErr(err.message);
+  }
+}
+function chkCodes() { $("nocodes").hidden = CODES.length > 0; $("code-count").textContent = CODES.length; }
+$("xf").onchange = e => { importCodesFile(e.target.files[0]); e.target.value = ""; };
+$("xf2-btn").onclick = () => $("xf2").click();
+$("xf2").onchange = e => { importCodesFile(e.target.files[0]); e.target.value = ""; };
+$("dl-codes").onclick = async () => {
+  if (!CODES.length) return alert("Upload your VSCOS_WORK_PLANS file first.");
+  const markerRe = /\/\* EMBEDDED_CODES_START \*\/[\s\S]*?\/\* EMBEDDED_CODES_END \*\//;
+  const safeJson = JSON.stringify(CODES).replace(/<\/script/gi, "<\\/script");
+  const replacement = "/* EMBEDDED_CODES_START */window.CODES = " + safeJson + ";/* EMBEDDED_CODES_END */";
+  try {
+    const res = await fetch(location.href, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const srcHtml = await res.text();
+    if (!markerRe.test(srcHtml)) throw new Error("Marker not found");
+    dl("index.html", srcHtml.replace(markerRe, replacement), "text/html");
+    $("cmsg").textContent = "Downloaded clean index.html with " + CODES.length + " embedded codes. Upload it to GitHub!";
+  } catch (e) {
+    // Fallback for file:// where fetch is blocked: give exact line to paste
+    const snippet = '<script id="embedded-codes">' + replacement + "</" + "script>";
+    dl("embedded-codes-snippet.txt", snippet, "text/plain");
+    $("cmsg").textContent = "Running from file:// — downloaded embedded-codes-snippet.txt. Replace the <script id=\"embedded-codes\"> line in index.html.";
+  }
+};
+
+/* Single-file mode: no external service worker required */
+
+chkCodes();
+try { init(); } catch (e) { showErr(e.message); }
+</script>
+</body>
+</html>
